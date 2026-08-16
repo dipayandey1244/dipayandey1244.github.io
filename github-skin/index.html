@@ -8,37 +8,29 @@
   <!-- Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --gh-bg: #090d16;
-      --gh-header-bg: rgba(22, 27, 34, 0.85);
-      --gh-card-bg: rgba(22, 27, 34, 0.8);
-      --gh-card-hover: rgba(28, 33, 40, 0.95);
-      --gh-border: rgba(48, 54, 61, 0.8);
-      --gh-border-subtle: rgba(33, 38, 45, 0.8);
+      --bg-dark: #080b11;
+      --bg-card: rgba(15, 20, 31, 0.65);
+      --bg-card-hover: rgba(22, 30, 46, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.3);
       
-      --gh-text-primary: #c9d1d9;
-      --gh-text-secondary: #8b949e;
-      --gh-text-white: #f0f6fc;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
       
-      --gh-link: #58a6ff;
-      --gh-cyan: #38bdf8;
-      --gh-green: #3fb950;
-      --gh-purple: #bc8cff;
-      --gh-orange: #f0883e;
-      --gh-red: #f85149;
-      --gh-yellow: #d29922;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+      --rose: #f43f5e;
 
-      --heatmap-l0: #161b22;
-      --heatmap-l1: #0e4429;
-      --heatmap-l2: #006d32;
-      --heatmap-l3: #26a641;
-      --heatmap-l4: #39d353;
-
-      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-heading: 'Outfit', sans-serif;
       --font-mono: 'Fira Code', monospace;
     }
@@ -50,8 +42,8 @@
     }
 
     body {
-      background-color: var(--gh-bg);
-      color: var(--gh-text-primary);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
@@ -59,8 +51,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Background Particle Canvas */
-    #bg-canvas {
+    /* Ambient Subtle Background Canvas */
+    #ambient-canvas {
       position: fixed;
       top: 0;
       left: 0;
@@ -68,461 +60,367 @@
       height: 100vh;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.6;
+      opacity: 0.5;
     }
 
     a {
-      color: var(--gh-link);
+      color: var(--cyan);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
     a:hover {
-      text-decoration: underline;
+      color: #7dd3fc;
     }
 
-    /* GitHub Top Header */
-    .gh-header {
-      background-color: var(--gh-header-bg);
-      border-bottom: 1px solid var(--gh-border);
-      padding: 12px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Header Bar */
+    .app-header {
       position: sticky;
       top: 0;
       z-index: 100;
+      background: rgba(8, 11, 17, 0.8);
       backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .gh-header-left {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 16px;
     }
 
-    .gh-logo {
-      color: var(--gh-text-white);
-      font-size: 26px;
-      transition: transform 0.3s ease;
-    }
-    .gh-logo:hover {
-      transform: scale(1.1) rotate(5deg);
-      color: var(--gh-cyan);
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .gh-search-box {
-      background-color: rgba(13, 17, 23, 0.8);
-      border: 1px solid var(--gh-border);
-      border-radius: 6px;
+    .brand-logo i {
+      color: var(--cyan);
+      font-size: 22px;
+    }
+
+    .search-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
       padding: 6px 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      color: var(--gh-text-secondary);
+      gap: 10px;
       font-size: 13px;
-      width: 320px;
+      color: var(--text-muted);
+      width: 300px;
     }
 
-    .gh-search-box input {
+    .search-pill input {
       background: transparent;
       border: none;
-      color: var(--gh-text-white);
-      font-family: inherit;
       outline: none;
+      color: var(--text-main);
+      font-size: 13px;
       width: 100%;
     }
 
-    .gh-header-right {
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .btn-nav-action {
-      color: var(--gh-text-white);
-      font-weight: 600;
+    .btn-clean {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 8px;
       font-size: 12px;
-      border: 1px solid var(--gh-border);
-      background: var(--gh-card-bg);
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .btn-nav-action:hover {
-      border-color: var(--gh-cyan);
-      color: var(--gh-cyan);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
-      text-decoration: none;
+    .btn-clean:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-1px);
     }
 
-    /* Container Layout (3 Columns with AI Sidecar) */
-    .gh-container {
+    /* Main Grid Layout */
+    .app-layout {
       position: relative;
       z-index: 10;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 24px 24px;
+      padding: 32px 36px;
       display: grid;
-      grid-template-columns: 280px 1fr 320px;
-      gap: 24px;
+      grid-template-columns: 280px 1fr 340px;
+      gap: 32px;
     }
 
-    /* Profile Sidebar */
-    .profile-sidebar {
+    /* Sidebar Profile */
+    .profile-card {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .avatar-wrapper {
+    .avatar-frame {
       position: relative;
       width: 100%;
     }
 
-    .profile-avatar {
+    .avatar-img {
       width: 100%;
-      border-radius: 50%;
-      border: 2px solid var(--gh-cyan);
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
-      animation: avatarPulse 4s infinite ease-in-out;
-    }
-
-    @keyframes avatarPulse {
-      0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
-      50% { box-shadow: 0 0 35px rgba(188, 140, 255, 0.5); }
-    }
-
-    .status-badge {
-      position: absolute;
-      bottom: 12px;
-      right: 4px;
-      background: rgba(13, 17, 23, 0.95);
-      border: 1px solid var(--gh-cyan);
       border-radius: 20px;
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .status-pill {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b0f19;
+      border: 1px solid var(--border-accent);
       padding: 4px 12px;
-      font-size: 12px;
-      color: var(--gh-text-white);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.8);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
     }
 
-    .profile-fullname {
+    .profile-name {
       font-family: var(--font-heading);
       font-size: 24px;
       font-weight: 700;
-      color: var(--gh-text-white);
+      color: var(--text-main);
       line-height: 1.2;
     }
 
-    .profile-username {
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--gh-text-secondary);
+    .profile-tag {
+      font-size: 14px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
     }
 
     .profile-bio {
       font-size: 13.5px;
-      color: var(--gh-text-primary);
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
-    .btn-follow {
-      width: 100%;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(188, 140, 255, 0.15) 100%);
-      border: 1px solid var(--gh-cyan);
-      color: var(--gh-text-white);
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-follow:hover {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3) 0%, rgba(188, 140, 255, 0.3) 100%);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-    }
-
-    .profile-stats {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--gh-text-secondary);
-    }
-    .profile-stats strong { color: var(--gh-text-white); }
-
-    .profile-details {
+    .social-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--gh-text-secondary);
-      border-top: 1px solid var(--gh-border);
-      padding-top: 16px;
-    }
-    .profile-details li { display: flex; align-items: center; gap: 8px; }
-    .profile-details i { width: 16px; text-align: center; color: var(--gh-cyan); }
-
-    .achievements-box {
-      border-top: 1px solid var(--gh-border);
-      padding-top: 16px;
-    }
-    .achievements-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gh-text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-    .badge-grid {
-      display: flex;
       gap: 10px;
-      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
     }
-    .badge-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--gh-card-bg);
-      border: 1px solid var(--gh-border);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-    .badge-icon:hover {
-      transform: scale(1.2);
-      border-color: var(--gh-cyan);
-    }
+    .social-links li { display: flex; align-items: center; gap: 10px; }
+    .social-links i { width: 16px; color: var(--cyan); text-align: center; }
 
-    /* Tab Bar */
-    .tab-nav {
-      border-bottom: 1px solid var(--gh-border);
+    /* Center Section - Tabs & Cards */
+    .tab-bar {
       display: flex;
-      gap: 18px;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
       margin-bottom: 24px;
     }
 
-    .tab-item {
-      padding: 10px 4px;
-      font-weight: 500;
-      color: var(--gh-text-secondary);
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
       cursor: pointer;
-      border-bottom: 2px solid transparent;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
       transition: all 0.2s ease;
     }
 
-    .tab-item:hover { color: var(--gh-text-white); }
-
-    .tab-item.active {
-      color: var(--gh-text-white);
-      border-bottom-color: var(--gh-cyan);
-      font-weight: 600;
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .tab-badge-game {
-      background: linear-gradient(135deg, #f43f5e, #c084fc);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 10px;
-      text-transform: uppercase;
-      animation: pulseBadge 2s infinite;
+    .tab-btn.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
     }
-    @keyframes pulseBadge { 0%,100%{ opacity: 1; } 50%{ opacity: 0.6; } }
 
-    /* Pinned Repos Grid */
-    .section-title-wrap {
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gh-text-white);
     }
 
-    .pinned-grid {
+    .grid-cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
 
-    .repo-card {
-      background: var(--gh-card-bg);
-      border: 1px solid var(--gh-border);
-      border-radius: 8px;
-      padding: 18px;
+    .card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.2s ease;
-      backdrop-filter: blur(10px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(16px);
     }
 
-    .repo-card:hover {
-      border-color: var(--gh-cyan);
-      background: var(--gh-card-hover);
+    .card-item:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
       transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
     }
 
-    .repo-header {
+    .card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
-    .repo-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gh-link);
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cyan);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .repo-desc {
-      font-size: 12px;
-      color: var(--gh-text-secondary);
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
       margin-bottom: 16px;
-      line-height: 1.45;
     }
 
-    .repo-meta {
+    .card-footer {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       font-size: 12px;
-      color: var(--gh-text-secondary);
+      color: var(--text-dim);
     }
 
-    .lang-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 4px;
-    }
-    .lang-python { background: #3572A5; }
-    .lang-cpp { background: #f34b7d; }
-    .lang-ts { background: #3178c6; }
-    .lang-rust { background: #dea584; }
-
-    /* Interactive AI Terminal */
-    .terminal-card {
-      background: #05070a;
-      border: 1px solid var(--gh-border);
-      border-radius: 8px;
-      margin-bottom: 28px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-    }
-
-    .terminal-header {
-      background: rgba(22, 27, 34, 0.9);
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--gh-border);
+    .badge-lang {
       display: flex;
       align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-python { background: #3572A5; }
+    .dot-cpp { background: #f34b7d; }
+    .dot-ts { background: #3178c6; }
+
+    /* Interactive Terminal */
+    .terminal-container {
+      background: #04060a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+
+    .terminal-bar {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--gh-text-secondary);
+      color: var(--text-dim);
     }
 
-    .terminal-dots { display: flex; gap: 6px; }
-    .term-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot-red { background: #ff5f56; }
-    .dot-yellow { background: #ffbd2e; }
-    .dot-green { background: #27c93f; }
-
-    .terminal-body {
-      padding: 16px;
+    .terminal-output {
+      padding: 18px;
       font-family: var(--font-mono);
       font-size: 13px;
-      min-height: 200px;
-      max-height: 280px;
+      height: 180px;
       overflow-y: auto;
-      color: #e6edf3;
+      line-height: 1.6;
     }
 
-    .term-line {
-      margin-bottom: 6px;
-      line-height: 1.5;
-    }
-
-    .term-prompt {
-      color: var(--gh-green);
-      margin-right: 8px;
-      font-weight: 600;
-    }
-
-    .term-input-row {
+    .terminal-input-bar {
       display: flex;
       align-items: center;
       background: #000;
       padding: 10px 16px;
-      border-top: 1px solid var(--gh-border);
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .term-input {
+    .terminal-input {
       background: transparent;
       border: none;
-      color: var(--gh-cyan);
+      outline: none;
+      color: var(--cyan);
       font-family: var(--font-mono);
       font-size: 13px;
-      outline: none;
-      flex-grow: 1;
+      width: 100%;
     }
 
-    /* Contribution Heatmap */
+    /* Heatmap Grid */
     .heatmap-card {
-      background: var(--gh-card-bg);
-      border: 1px solid var(--gh-border);
-      border-radius: 8px;
-      padding: 18px;
-      margin-bottom: 28px;
-      backdrop-filter: blur(10px);
-    }
-
-    .heatmap-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .heatmap-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gh-text-white);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(16px);
     }
 
     .heatmap-grid {
       display: grid;
       grid-template-columns: repeat(52, 1fr);
       gap: 3px;
-      margin-bottom: 14px;
+      margin-top: 12px;
       overflow-x: auto;
     }
 
@@ -532,93 +430,89 @@
       gap: 3px;
     }
 
-    .day-cell {
+    .heatmap-cell {
       width: 11px;
       height: 11px;
       border-radius: 2px;
-      background: var(--heatmap-l0);
-      cursor: pointer;
+      background: #121824;
       transition: transform 0.1s ease;
     }
-    .day-cell:hover { transform: scale(1.4); z-index: 10; }
-    .day-cell[data-level="1"] { background: var(--heatmap-l1); }
-    .day-cell[data-level="2"] { background: var(--heatmap-l2); }
-    .day-cell[data-level="3"] { background: var(--heatmap-l3); }
-    .day-cell[data-level="4"] { background: var(--heatmap-l4); }
+    .heatmap-cell:hover { transform: scale(1.4); }
+    .heatmap-cell[data-v="1"] { background: #0e4429; }
+    .heatmap-cell[data-v="2"] { background: #006d32; }
+    .heatmap-cell[data-v="3"] { background: #26a641; }
+    .heatmap-cell[data-v="4"] { background: #39d353; }
 
-    /* Right Column: AI Sidecar Assistant Panel */
-    .ai-sidecar-panel {
-      background: var(--gh-card-bg);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 12px;
-      padding: 18px;
+    /* Right Column: Sleek AI Co-Pilot Panel */
+    .ai-copilot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      height: fit-content;
       position: sticky;
-      top: 80px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      top: 90px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
     }
 
-    .sidecar-header {
+    .copilot-header {
       display: flex;
       align-items: center;
       gap: 12px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--gh-border);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .ai-avatar-core {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, var(--gh-cyan), var(--gh-purple));
-      border-radius: 50%;
+    .copilot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       color: #000;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
-      animation: coreRotate 6s infinite linear;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
     }
-    @keyframes coreRotate { 0%{ transform: rotate(0deg); } 100%{ transform: rotate(360deg); } }
 
-    .ai-title-wrap h3 {
+    .copilot-title {
       font-family: var(--font-heading);
       font-size: 15px;
       font-weight: 700;
-      color: var(--gh-text-white);
+      color: var(--text-main);
     }
-    .ai-title-wrap div {
+    .copilot-status {
       font-size: 11px;
-      color: var(--gh-cyan);
+      color: var(--emerald);
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    .ai-dialogue-box {
-      background: #05070a;
-      border: 1px solid var(--gh-border);
-      border-radius: 8px;
-      padding: 12px;
+    .copilot-chat {
+      background: #04060a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
       font-size: 12.5px;
       line-height: 1.5;
-      color: var(--gh-text-primary);
-      min-height: 110px;
-      max-height: 200px;
+      color: var(--text-muted);
+      min-height: 120px;
+      max-height: 220px;
       overflow-y: auto;
       font-family: var(--font-mono);
     }
 
-    .ai-prompt-btn {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--gh-text-white);
+    .prompt-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
       text-align: left;
@@ -627,79 +521,79 @@
       align-items: center;
       justify-content: space-between;
     }
-    .ai-prompt-btn:hover {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: var(--gh-cyan);
+
+    .prompt-chip:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
-    /* MINI-GAMES INTERFACE */
-    .game-container {
-      background: #05070a;
-      border: 1px solid var(--gh-border);
+    /* Mini-Game Container */
+    .game-wrapper {
+      background: #04060a;
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 24px;
+      padding: 24px;
+      margin-bottom: 32px;
     }
 
-    .game-header {
+    .game-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--gh-border);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .game-title {
+    .game-title-text {
       font-family: var(--font-heading);
       font-size: 18px;
       font-weight: 700;
-      color: var(--gh-cyan);
+      color: var(--cyan);
     }
 
-    .game-stats {
-      display: flex;
-      gap: 16px;
+    .game-score-pill {
       font-family: var(--font-mono);
       font-size: 13px;
+      color: var(--emerald);
+      font-weight: 700;
     }
-    .game-stat-val { color: var(--gh-green); font-weight: 700; }
 
-    .game-board {
-      background: var(--gh-card-bg);
-      border: 1px solid var(--gh-border);
+    .game-arena {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 20px;
+      padding: 24px;
       text-align: center;
-      min-height: 240px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 16px;
     }
 
-    .tile-queue {
+    .tile-btn-row {
       display: flex;
       gap: 12px;
-      margin: 12px 0;
     }
 
-    .tile-item {
-      padding: 10px 16px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid var(--gh-cyan);
+    .tile-btn {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--text-main);
+      padding: 10px 18px;
       border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
-      color: var(--gh-text-white);
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .tile-item:hover {
-      transform: scale(1.1);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+
+    .tile-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      transform: scale(1.08);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
     }
 
     .tab-view { display: none; }
@@ -707,251 +601,215 @@
 
     /* Responsive */
     @media (max-width: 1100px) {
-      .gh-container { grid-template-columns: 1fr; }
-      .ai-sidecar-panel { position: static; }
-      .pinned-grid { grid-template-columns: 1fr; }
+      .app-layout { grid-template-columns: 1fr; padding: 20px; }
+      .ai-copilot-card { position: static; }
+      .grid-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Animated Particle Canvas Background -->
-  <canvas id="bg-canvas"></canvas>
+  <!-- Subtle Ambient Canvas -->
+  <canvas id="ambient-canvas"></canvas>
 
-  <!-- Top GitHub Header -->
-  <header class="gh-header">
-    <div class="gh-header-left">
-      <a href="../" class="gh-logo"><i class="fa-brands fa-github"></i></a>
-      <div class="gh-search-box">
+  <!-- Clean Top Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../" class="brand-logo">
+        <i class="fa-solid fa-atom"></i>
+        <span>dipayandey1244</span>
+      </a>
+      <div class="search-pill">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Search AI repos, CUDA kernels & mini-games...">
+        <input type="text" placeholder="Search AI kernels & architecture modules...">
       </div>
     </div>
-    <div class="gh-header-right">
-      <a href="../" class="btn-nav-action">
-        <i class="fa-solid fa-globe"></i> Main Website
+    <div class="header-right">
+      <a href="../" class="btn-clean">
+        <i class="fa-solid fa-globe"></i> Website
       </a>
-      <a href="../flash-attention/" class="btn-nav-action" style="border-color: var(--gh-cyan); color: var(--gh-cyan);">
+      <a href="../flash-attention/" class="btn-clean" style="border-color: var(--cyan); color: var(--cyan);">
         <i class="fa-solid fa-bolt"></i> FlashAttention
       </a>
     </div>
   </header>
 
-  <!-- Main 3-Column Container -->
-  <div class="gh-container">
+  <!-- Layout Container -->
+  <div class="app-layout">
 
-    <!-- Column 1: Profile Sidebar -->
-    <aside class="profile-sidebar">
-      <div class="avatar-wrapper">
-        <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="profile-avatar">
-        <div class="status-badge">
-          <span>🟢</span> <span>Scaling LLM Kernels</span>
+    <!-- Profile Sidebar -->
+    <aside class="profile-card">
+      <div class="avatar-frame">
+        <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="avatar-img">
+        <div class="status-pill">
+          <span>●</span> Scaling LLM Kernels
         </div>
       </div>
 
-      <div>
-        <h1 class="profile-fullname">Dipayan Dey</h1>
-        <div class="profile-username">dipayandey1244</div>
+      <div style="margin-top: 8px;">
+        <h1 class="profile-name">Dipayan Dey</h1>
+        <div class="profile-tag">@dipayandey1244</div>
       </div>
 
       <p class="profile-bio">
-        AI Systems & Infrastructure Engineer. Building high-throughput LLM serving, fused CUDA/Triton kernels, and fault-tolerant distributed transaction engines.
+        AI Systems & Kernel Architect. Specialized in fused CUDA/Triton kernels, fast exact attention, and fault-tolerant distributed transaction engines.
       </p>
 
-      <button class="btn-follow" onclick="askAi('Tell me about Dipayan\'s AI background!')">
-        <i class="fa-solid fa-sparkles"></i> AI Co-Pilot Summary
-      </button>
-
-      <div class="profile-stats">
-        <span><i class="fa-solid fa-users"></i> <strong>1.4k</strong> followers</span> · 
-        <span><strong>180</strong> following</span>
-      </div>
-
-      <ul class="profile-details">
+      <ul class="social-links">
         <li><i class="fa-solid fa-building"></i> Antigravity AI Labs</li>
         <li><i class="fa-solid fa-location-dot"></i> San Francisco / Remote</li>
-        <li><i class="fa-solid fa-link"></i> <a href="../" target="_blank">dipayandey1244.github.io</a></li>
-        <li><i class="fa-brands fa-twitter"></i> <a href="https://x.com" target="_blank">@dipayan_ai</a></li>
+        <li><i class="fa-solid fa-link"></i> <a href="../">dipayandey1244.github.io</a></li>
+        <li><i class="fa-brands fa-github"></i> <a href="https://github.com/dipayandey1244" target="_blank">github/dipayandey1244</a></li>
       </ul>
-
-      <div class="achievements-box">
-        <div class="achievements-title">Achievements</div>
-        <div class="badge-grid">
-          <div class="badge-icon" title="Arctic Code Vault Contributor">❄️</div>
-          <div class="badge-icon" title="GPU Kernel Architect">⚡</div>
-          <div class="badge-icon" title="Distributed Systems Guild">🌐</div>
-          <div class="badge-icon" title="Open Source AI Sponsor">💖</div>
-        </div>
-      </div>
     </aside>
 
-    <!-- Column 2: Main Tab Content -->
+    <!-- Center Section -->
     <main>
       
       <!-- Tab Navigation -->
-      <nav class="tab-nav">
-        <div class="tab-item active" data-tab="overview" onclick="selectTab('overview')">
-          <i class="fa-regular fa-bookmark"></i> Overview
-        </div>
-        <div class="tab-item" data-tab="games" onclick="selectTab('games')">
-          <i class="fa-solid fa-gamepad" style="color: var(--gh-purple);"></i> AI Mini-Games <span class="tab-badge-game">Play</span>
-        </div>
-        <div class="tab-item" data-tab="repos" onclick="selectTab('repos')">
-          <i class="fa-solid fa-book-bookmark"></i> Repositories <span style="background: rgba(110,118,129,0.4); padding: 1px 6px; border-radius: 10px; font-size: 11px;">14</span>
-        </div>
-        <div class="tab-item" data-tab="labs" onclick="selectTab('labs')">
-          <i class="fa-solid fa-flask"></i> Learning Labs
-        </div>
+      <nav class="tab-bar">
+        <button class="tab-btn active" data-target="overview" onclick="switchTab('overview')">
+          <i class="fa-solid fa-layer-group"></i> Overview
+        </button>
+        <button class="tab-btn" data-target="games" onclick="switchTab('games')">
+          <i class="fa-solid fa-gamepad" style="color: var(--purple);"></i> AI Speedrun Game
+        </button>
+        <button class="tab-btn" data-target="repos" onclick="switchTab('repos')">
+          <i class="fa-solid fa-code"></i> Repositories
+        </button>
       </nav>
 
       <!-- View: Overview -->
       <div id="view-overview" class="tab-view active">
 
-        <!-- AI Terminal Widget -->
-        <div class="terminal-card">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <div class="term-dot dot-red"></div>
-              <div class="term-dot dot-yellow"></div>
-              <div class="term-dot dot-green"></div>
-            </div>
-            <div>dipayan-ai-cli v2.4 (zsh)</div>
-            <div><i class="fa-solid fa-terminal"></i></div>
+        <!-- Terminal Widget -->
+        <div class="terminal-container">
+          <div class="terminal-bar">
+            <span>dipayan-ai-cli v2.4</span>
+            <i class="fa-solid fa-terminal"></i>
           </div>
-          <div class="terminal-body" id="term-body">
-            <div class="term-line">
-              <span style="color: var(--gh-purple);">Dipayan AI Shell</span> [System Ready] — Type <span style="color: var(--gh-yellow);">help</span> for commands.
-            </div>
-            <div class="term-line">
-              Try running: <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('flash-attention')">flash-attention</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('outbox')">outbox</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('stats')">stats</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('game')">game</span>
-            </div>
+          <div class="terminal-output" id="term-output">
+            <div><span style="color: var(--purple);">Dipayan AI Shell</span> — System operational.</div>
+            <div>Type <span style="color: var(--amber);">help</span> or try: <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('flash-attention')">flash-attention</span> | <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('outbox')">outbox</span> | <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('game')">game</span></div>
           </div>
-          <div class="term-input-row">
-            <span class="term-prompt">dipayan@ai-node-01:~$</span>
-            <input type="text" class="term-input" id="term-input" placeholder="Type command here..." autofocus>
+          <div class="terminal-input-bar">
+            <span style="color: var(--emerald); margin-right: 8px; font-family: var(--font-mono);">dipayan@node:~$</span>
+            <input type="text" class="terminal-input" id="term-in" placeholder="Type command..." autofocus>
           </div>
         </div>
 
-        <!-- Pinned Repos Grid -->
-        <div class="section-title-wrap">
-          <span>Pinned AI & Systems Modules</span>
+        <!-- Featured Projects Grid -->
+        <div class="section-title">
+          <span>Featured AI & Systems Modules</span>
         </div>
 
-        <div class="pinned-grid">
+        <div class="grid-cards">
 
-          <div class="repo-card" onclick="askAi('Tell me about the FlashAttention module!')">
+          <div class="card-item" onclick="promptAi('Tell me about FlashAttention!')">
             <div>
-              <div class="repo-header">
-                <a href="../flash-attention/" class="repo-title">
-                  <i class="fa-regular fa-bookmark"></i> flash-attention
+              <div class="card-header">
+                <a href="../flash-attention/" class="card-title">
+                  <i class="fa-solid fa-bolt"></i> flash-attention
                 </a>
-                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
-              <p class="repo-desc">
-                Fast and Memory-Efficient Exact Attention with IO-Awareness. SRAM tiling visualizer & PyTorch scratch code.
+              <p class="card-desc">
+                Fast exact attention with SRAM tiling & online softmax updates. Eliminates $O(N^2)$ HBM memory writes.
               </p>
             </div>
-            <div class="repo-meta">
-              <span><span class="lang-dot lang-python"></span> Python / Triton</span>
+            <div class="card-footer">
+              <span class="badge-lang"><span class="dot dot-python"></span> Python/Triton</span>
               <span><i class="fa-regular fa-star"></i> 1,420</span>
               <span><i class="fa-solid fa-code-branch"></i> 284</span>
             </div>
           </div>
 
-          <div class="repo-card" onclick="askAi('Explain the Transactional Outbox Engine!')">
+          <div class="card-item" onclick="promptAi('Explain Transactional Outbox!')">
             <div>
-              <div class="repo-header">
-                <a href="../transactional-outbox-system/" class="repo-title">
-                  <i class="fa-regular fa-bookmark"></i> transactional-outbox-system
+              <div class="card-header">
+                <a href="../transactional-outbox-system/" class="card-title">
+                  <i class="fa-solid fa-network-wired"></i> transactional-outbox
                 </a>
-                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
-              <p class="repo-desc">
-                Distributed transaction messaging engine solving dual-write problems with 2PC atomic guarantees.
+              <p class="card-desc">
+                Distributed 2PC transaction engine resolving dual-write anomalies with CDC log sequence polling.
               </p>
             </div>
-            <div class="repo-meta">
-              <span><span class="lang-dot lang-cpp"></span> C++ / Go</span>
+            <div class="card-footer">
+              <span class="badge-lang"><span class="dot dot-cpp"></span> C++/Go</span>
               <span><i class="fa-regular fa-star"></i> 980</span>
               <span><i class="fa-solid fa-code-branch"></i> 142</span>
             </div>
           </div>
 
-          <div class="repo-card">
+          <div class="card-item">
             <div>
-              <div class="repo-header">
-                <a href="../frugalgpt-router/" class="repo-title">
-                  <i class="fa-regular fa-bookmark"></i> frugalgpt-router
+              <div class="card-header">
+                <a href="../frugalgpt-router/" class="card-title">
+                  <i class="fa-solid fa-route"></i> frugalgpt-router
                 </a>
-                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
-              <p class="repo-desc">
-                Adaptive multi-LLM cascade router optimizing inference cost across GPT-4o, Claude 3.5 & Llama 3.
+              <p class="card-desc">
+                Multi-LLM cascade router optimizing inference cost across GPT-4o, Claude 3.5 & Llama 3.
               </p>
             </div>
-            <div class="repo-meta">
-              <span><span class="lang-dot lang-ts"></span> TypeScript</span>
+            <div class="card-footer">
+              <span class="badge-lang"><span class="dot dot-ts"></span> TypeScript</span>
               <span><i class="fa-regular fa-star"></i> 850</span>
-              <span><i class="fa-solid fa-code-branch"></i> 110</span>
             </div>
           </div>
 
-          <div class="repo-card">
+          <div class="card-item">
             <div>
-              <div class="repo-header">
-                <a href="../variance-decomposition/" class="repo-title">
-                  <i class="fa-regular fa-bookmark"></i> variance-decomposition
+              <div class="card-header">
+                <a href="../variance-decomposition/" class="card-title">
+                  <i class="fa-solid fa-chart-pie"></i> variance-decomposition
                 </a>
-                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
-              <p class="repo-desc">
-                Interactive ANOVA & statistical variance decomposition suite with dynamic sum-of-squares visualization.
+              <p class="card-desc">
+                Interactive ANOVA statistical suite visualizing sum-of-squares partitioning.
               </p>
             </div>
-            <div class="repo-meta">
-              <span><span class="lang-dot lang-ts"></span> TypeScript</span>
+            <div class="card-footer">
+              <span class="badge-lang"><span class="dot dot-ts"></span> TypeScript</span>
               <span><i class="fa-regular fa-star"></i> 510</span>
-              <span><i class="fa-solid fa-code-branch"></i> 64</span>
             </div>
           </div>
 
         </div>
 
-        <!-- 365-Day Heatmap -->
+        <!-- Heatmap -->
         <div class="heatmap-card">
-          <div class="heatmap-header">
-            <div class="heatmap-title">1,842 contributions in 2026</div>
+          <div class="section-title" style="margin-bottom: 8px;">
+            <span>1,842 Contributions in 2026</span>
           </div>
-          <div class="heatmap-grid" id="heatmap-grid"></div>
+          <div class="heatmap-grid" id="hm-grid"></div>
         </div>
 
       </div>
 
       <!-- View: AI Mini-Games -->
       <div id="view-games" class="tab-view">
-        <div class="game-container">
-          <div class="game-header">
-            <div class="game-title">⚡ SRAM Tile Speedrun (GPU Kernel Optimizer)</div>
-            <div class="game-stats">
-              <span>Score: <span class="game-stat-val" id="game-score">0</span></span>
-              <span>Streak: <span class="game-stat-val" id="game-streak">0x</span></span>
-              <span>HBM IO: <span class="game-stat-val" id="game-hbm" style="color: var(--gh-cyan);">19 TB/s</span></span>
+        <div class="game-wrapper">
+          <div class="game-top-bar">
+            <div class="game-title-text">⚡ SRAM Tile Speedrun (Kernel Optimizer)</div>
+            <div class="game-score-pill">
+              Score: <span id="game-sc">0</span> | Streak: <span id="game-st">0x</span>
             </div>
           </div>
 
-          <div class="game-board">
-            <p style="color: var(--gh-text-secondary); max-width: 500px; font-size: 13px;">
-              Stream incoming tiles ($Q_i, K_j, V_j$) into fast SRAM buffers before HBM bandwidth overflows! Click tiles in correct sequence: <strong>$Q_i \to K_j \to V_j$</strong> to trigger online softmax update!
+          <div class="game-arena">
+            <p style="color: var(--text-muted); font-size: 13px; max-width: 480px;">
+              Stream tiles into fast SRAM before HBM bandwidth overflows! Sequence order: <strong>$Q_i \to K_j \to V_j$</strong> to trigger online softmax update!
             </p>
 
-            <div class="tile-queue" id="tile-buttons">
-              <button class="tile-item" onclick="playTile('Q_i')">Tile Q_i</button>
-              <button class="tile-item" onclick="playTile('K_j')">Tile K_j</button>
-              <button class="tile-item" onclick="playTile('V_j')">Tile V_j</button>
+            <div class="tile-btn-row">
+              <button class="tile-btn" onclick="triggerTile('Q_i')">Tile Q_i</button>
+              <button class="tile-btn" onclick="triggerTile('K_j')">Tile K_j</button>
+              <button class="tile-btn" onclick="triggerTile('V_j')">Tile V_j</button>
             </div>
 
-            <div id="game-feedback" style="font-family: var(--font-mono); font-size: 13px; color: var(--gh-green); min-height: 20px;">
-              Ready! Click <strong>Tile Q_i</strong> to start block stream!
+            <div id="game-msg" style="font-family: var(--font-mono); font-size: 13px; color: var(--emerald); min-height: 20px;">
+              Ready! Click <strong>Tile Q_i</strong> to start tile stream!
             </div>
           </div>
         </div>
@@ -959,51 +817,38 @@
 
       <!-- View: Repositories -->
       <div id="view-repos" class="tab-view">
-        <div class="section-title-wrap" style="margin-bottom: 16px;">
-          <span>All Repositories</span>
-        </div>
-        <div class="pinned-grid">
-          <div class="repo-card"><a href="../flash-attention/" class="repo-title">flash-attention</a><p class="repo-desc">Fast exact attention with SRAM tiling</p></div>
-          <div class="repo-card"><a href="../transactional-outbox-system/" class="repo-title">transactional-outbox-system</a><p class="repo-desc">Distributed 2PC transaction engine</p></div>
-          <div class="repo-card"><a href="../frugalgpt-router/" class="repo-title">frugalgpt-router</a><p class="repo-desc">Multi-LLM cascade cost optimizer</p></div>
-          <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">variance-decomposition</a><p class="repo-desc">Interactive ANOVA visualizer</p></div>
-        </div>
-      </div>
-
-      <!-- View: Learning Labs -->
-      <div id="view-labs" class="tab-view">
-        <div class="pinned-grid">
-          <div class="repo-card"><a href="../flash-attention/" class="repo-title">⚡ FlashAttention Module</a><p class="repo-desc">Deep-dive on online softmax & IO memory wall</p></div>
-          <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">📊 Variance Decomposition</a><p class="repo-desc">Sum-of-squares ANOVA visualizer</p></div>
+        <div class="grid-cards">
+          <div class="card-item"><a href="../flash-attention/" class="card-title">flash-attention</a><p class="card-desc">Exact tiled attention</p></div>
+          <div class="card-item"><a href="../transactional-outbox-system/" class="card-title">transactional-outbox</a><p class="card-desc">Distributed 2PC engine</p></div>
         </div>
       </div>
 
     </main>
 
-    <!-- Column 3: AI Sidecar Assistant Panel -->
-    <aside class="ai-sidecar-panel">
-      <div class="sidecar-header">
-        <div class="ai-avatar-core"><i class="fa-solid fa-brain"></i></div>
-        <div class="ai-title-wrap">
-          <h3>Antigravity Co-Pilot</h3>
-          <div><i class="fa-solid fa-circle" style="font-size: 8px;"></i> AI Sidecar Active</div>
+    <!-- Right Section: AI Co-Pilot Panel -->
+    <aside class="ai-copilot-card">
+      <div class="copilot-header">
+        <div class="copilot-avatar"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <div class="copilot-title">Antigravity AI</div>
+          <div class="copilot-status"><span>●</span> Co-Pilot Active</div>
         </div>
       </div>
 
-      <div class="ai-dialogue-box" id="ai-dialogue">
-        👋 Welcome! I am Dipayan's AI Co-Pilot. I monitor GPU kernel optimizations and distributed systems architectures. Ask me anything or play the <strong>SRAM Tile Speedrun</strong> game!
+      <div class="copilot-chat" id="copilot-box">
+        👋 Hi! I am Dipayan's AI Co-Pilot. I track kernel benchmark metrics and system architecture. Ask me a question or try the <strong>SRAM Speedrun</strong> game!
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 8px;">
-        <button class="ai-prompt-btn" onclick="askAi('Explain FlashAttention in 1 sentence!')">
+        <div class="prompt-chip" onclick="promptAi('Explain FlashAttention!')">
           <span>⚡ What is FlashAttention?</span> <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <button class="ai-prompt-btn" onclick="askAi('What is the Transactional Outbox Pattern?')">
+        </div>
+        <div class="prompt-chip" onclick="promptAi('Explain Outbox Pattern!')">
           <span>🌐 How does Outbox work?</span> <i class="fa-solid fa-chevron-right"></i>
-        </button>
-        <button class="ai-prompt-btn" onclick="selectTab('games')">
-          <span>🎮 Play SRAM Tile Speedrun</span> <i class="fa-solid fa-gamepad"></i>
-        </button>
+        </div>
+        <div class="prompt-chip" onclick="switchTab('games')">
+          <span>🎮 Play SRAM Speedrun</span> <i class="fa-solid fa-gamepad"></i>
+        </div>
       </div>
     </aside>
 
@@ -1011,33 +856,30 @@
 
   <!-- JavaScript -->
   <script>
-    // 1. Neural Particle Canvas Background Animation
-    const canvas = document.getElementById('bg-canvas');
+    // 1. Subtle Ambient Particle Canvas
+    const canvas = document.getElementById('ambient-canvas');
     const ctx = canvas.getContext('2d');
     
-    function resizeCanvas() {
+    function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    resize();
+    window.addEventListener('resize', resize);
 
     const particles = [];
-    const numParticles = 45;
-    for (let i = 0; i < numParticles; i++) {
+    for (let i = 0; i < 35; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: (Math.random() - 0.5) * 0.8,
-        radius: Math.random() * 2 + 1,
-        text: ['01', 'GPU', 'SRAM', 'HBM', '2PC', 'Triton', 'Q_i', 'K_j'][Math.floor(Math.random()*8)]
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.5 + 1
       });
     }
 
-    function animateParticles() {
+    function renderParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -1046,21 +888,17 @@
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.font = '10px Fira Code';
-        ctx.fillStyle = 'rgba(188, 140, 255, 0.3)';
-        ctx.fillText(p.text, p.x + 8, p.y + 4);
 
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 120) {
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.8;
+          if (dist < 100) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.1 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
@@ -1068,133 +906,126 @@
           }
         }
       }
-      requestAnimationFrame(animateParticles);
+      requestAnimationFrame(renderParticles);
     }
-    animateParticles();
+    renderParticles();
 
-    // 2. Generate Heatmap Grid
-    const heatmapGrid = document.getElementById('heatmap-grid');
+    // 2. Heatmap
+    const hmGrid = document.getElementById('hm-grid');
     for (let w = 0; w < 52; w++) {
       const col = document.createElement('div');
       col.className = 'heatmap-col';
       for (let d = 0; d < 7; d++) {
         const cell = document.createElement('div');
-        cell.className = 'day-cell';
+        cell.className = 'heatmap-cell';
         const rand = Math.random();
-        let level = 0;
-        if (rand > 0.4) level = 1;
-        if (rand > 0.65) level = 2;
-        if (rand > 0.85) level = 3;
-        if (rand > 0.95) level = 4;
-        cell.setAttribute('data-level', level);
-        cell.title = `Week ${w+1}, Day ${d+1}: ${level * 4} commits`;
+        let val = 0;
+        if (rand > 0.45) val = 1;
+        if (rand > 0.7) val = 2;
+        if (rand > 0.88) val = 3;
+        if (rand > 0.96) val = 4;
+        cell.setAttribute('data-v', val);
         col.appendChild(cell);
       }
-      heatmapGrid.appendChild(col);
+      hmGrid.appendChild(col);
     }
 
-    // 3. AI Sidecar Dialogue Logic
-    const aiDialogue = document.getElementById('ai-dialogue');
-    
-    function askAi(promptText) {
-      aiDialogue.innerHTML = `<span style="color: var(--gh-cyan);">Thinking...</span>`;
+    // 3. AI Co-Pilot Logic
+    const copilotBox = document.getElementById('copilot-box');
+
+    function promptAi(msg) {
+      copilotBox.innerHTML = `<span style="color: var(--cyan);">Thinking...</span>`;
       setTimeout(() => {
-        if (promptText.includes('FlashAttention')) {
-          aiDialogue.innerHTML = `⚡ <strong>FlashAttention</strong> fuses softmax and matrix multiplication into a single GPU kernel, using online softmax tiling to cut slow HBM reads by up to <strong>20x</strong>!`;
-        } else if (promptText.includes('Outbox')) {
-          aiDialogue.innerHTML = `🌐 The <strong>Transactional Outbox Pattern</strong> guarantees atomic database updates and event publishing using 2PC or CDC poller, eliminating dual-write data loss.`;
-        } else if (promptText.includes('background')) {
-          aiDialogue.innerHTML = `👨‍💻 Dipayan is an AI Systems Architect specializing in GPU memory hierarchy optimization, Triton kernels, and high-performance LLM serving infrastructure.`;
+        if (msg.includes('FlashAttention')) {
+          copilotBox.innerHTML = `⚡ <strong>FlashAttention</strong> fuses softmax & matrix mult in SRAM, cutting HBM traffic by <strong>20x</strong>!`;
+        } else if (msg.includes('Outbox')) {
+          copilotBox.innerHTML = `🌐 <strong>Transactional Outbox</strong> ensures atomic database updates and CDC log events without dual-write bugs.`;
         } else {
-          aiDialogue.innerHTML = `🤖 Co-Pilot response to: "${promptText}". System status: All kernels operating at peak SRAM bandwidth (~19 TB/s).`;
+          copilotBox.innerHTML = `🤖 Co-Pilot response: "${msg}". All GPU kernel streams optimal!`;
         }
-      }, 500);
+      }, 400);
     }
 
-    // 4. SRAM Tile Speedrun Mini-Game Logic
+    // 4. SRAM Game Logic
     let gameStep = 0;
-    let score = 0;
-    let streak = 0;
-    const requiredSeq = ['Q_i', 'K_j', 'V_j'];
+    let sc = 0;
+    let st = 0;
+    const req = ['Q_i', 'K_j', 'V_j'];
 
-    function playTile(tileName) {
-      const feedback = document.getElementById('game-feedback');
-      const scoreEl = document.getElementById('game-score');
-      const streakEl = document.getElementById('game-streak');
+    function triggerTile(name) {
+      const msg = document.getElementById('game-msg');
+      const scEl = document.getElementById('game-sc');
+      const stEl = document.getElementById('game-st');
 
-      if (tileName === requiredSeq[gameStep]) {
+      if (name === req[gameStep]) {
         gameStep++;
         if (gameStep === 3) {
-          score += 100 * (streak + 1);
-          streak++;
+          sc += 100 * (st + 1);
+          st++;
           gameStep = 0;
-          feedback.style.color = 'var(--gh-green)';
-          feedback.innerHTML = `✨ <strong>SRAM Tile Full!</strong> Fused kernel executed online softmax update! Score +${100 * streak}`;
-          scoreEl.textContent = score;
-          streakEl.textContent = `${streak}x`;
-          
-          aiDialogue.innerHTML = `🔥 <strong>Great speed!</strong> Online softmax tile computed in SRAM! Streak multiplier: <strong>${streak}x</strong>!`;
+          msg.style.color = 'var(--emerald)';
+          msg.innerHTML = `✨ <strong>SRAM Tile Full!</strong> Online softmax updated in SRAM! Score +${100 * st}`;
+          scEl.textContent = sc;
+          stEl.textContent = `${st}x`;
+          copilotBox.innerHTML = `🔥 <strong>Great tiling!</strong> Computed block in SRAM! Multiplier: <strong>${st}x</strong>!`;
         } else {
-          feedback.style.color = 'var(--gh-cyan)';
-          feedback.innerHTML = `Loaded <strong>Tile ${tileName}</strong> to SRAM! Next click: <strong>Tile ${requiredSeq[gameStep]}</strong>`;
+          msg.style.color = 'var(--cyan)';
+          msg.innerHTML = `Loaded <strong>Tile ${name}</strong>. Next: <strong>Tile ${req[gameStep]}</strong>`;
         }
       } else {
-        streak = 0;
+        st = 0;
         gameStep = 0;
-        feedback.style.color = 'var(--gh-red)';
-        feedback.innerHTML = `❌ <strong>HBM Overflow!</strong> Wrong tile sequence. Restarting stream: Click <strong>Tile Q_i</strong>!`;
-        streakEl.textContent = `0x`;
-        aiDialogue.innerHTML = `⚠️ <strong>HBM Bottleneck!</strong> Sequence broken! Always load Q_i -> K_j -> V_j into SRAM tiles!`;
+        msg.style.color = 'var(--rose)';
+        msg.innerHTML = `❌ <strong>Sequence Reset!</strong> Always stream Q_i -> K_j -> V_j!`;
+        stEl.textContent = `0x`;
       }
     }
 
-    // 5. Terminal & Tab Navigation
-    const termInput = document.getElementById('term-input');
-    const termBody = document.getElementById('term-body');
+    // 5. Terminal & Tabs
+    const termIn = document.getElementById('term-in');
+    const termOut = document.getElementById('term-output');
 
-    function runCommand(cmdText) {
-      const cleanCmd = cmdText.trim().toLowerCase();
-      const line = document.createElement('div');
-      line.className = 'term-line';
-      line.innerHTML = `<span class="term-prompt">dipayan@ai-node-01:~$</span> ${cmdText}`;
-      termBody.appendChild(line);
+    function runCmd(text) {
+      const clean = text.trim().toLowerCase();
+      const div = document.createElement('div');
+      div.innerHTML = `<span style="color: var(--emerald);">dipayan@node:~$</span> ${text}`;
+      termOut.appendChild(div);
 
-      if (cleanCmd === 'clear') {
-        termBody.innerHTML = '';
-      } else if (cleanCmd === 'game') {
-        selectTab('games');
-      } else if (cleanCmd === 'flash-attention') {
+      if (clean === 'clear') {
+        termOut.innerHTML = '';
+      } else if (clean === 'game') {
+        switchTab('games');
+      } else if (clean === 'flash-attention') {
         window.location.href = '../flash-attention/';
-      } else if (cleanCmd === 'outbox') {
+      } else if (clean === 'outbox') {
         window.location.href = '../transactional-outbox-system/';
       } else {
-        const out = document.createElement('div');
-        out.className = 'term-line';
-        out.style.color = '#c9d1d9';
-        out.innerHTML = `Executing: ${cleanCmd}... Systems optimal.`;
-        termBody.appendChild(out);
+        const res = document.createElement('div');
+        res.style.color = 'var(--text-muted)';
+        res.innerHTML = `Executed ${clean}. System healthy.`;
+        termOut.appendChild(res);
       }
-      termBody.scrollTop = termBody.scrollHeight;
+      termOut.scrollTop = termOut.scrollHeight;
     }
 
-    termInput.addEventListener('keydown', (e) => {
+    termIn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        runCommand(termInput.value);
-        termInput.value = '';
+        runCmd(termIn.value);
+        termIn.value = '';
       }
     });
 
-    function selectTab(tabId) {
-      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+    function switchTab(id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
 
-      const targetTab = document.querySelector(`[data-tab="${tabId}"]`);
-      if (targetTab) targetTab.classList.add('active');
-      const targetView = document.getElementById(`view-${tabId}`);
-      if (targetView) targetView.classList.add('active');
+      const btn = document.querySelector(`[data-target="${id}"]`);
+      if (btn) btn.classList.add('active');
+      const view = document.getElementById(`view-${id}`);
+      if (view) view.classList.add('active');
 
-      if (tabId === 'games') {
-        aiDialogue.innerHTML = `🎮 <strong>SRAM Tile Speedrun Mode Activated!</strong> Click Q_i -> K_j -> V_j to stream matrix blocks!`;
+      if (id === 'games') {
+        copilotBox.innerHTML = `🎮 <strong>Kernel Speedrun Active!</strong> Stream Q_i -> K_j -> V_j tiles into SRAM!`;
       }
     }
   </script>
