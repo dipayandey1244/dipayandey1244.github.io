@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>dipayandey1244 (Dipayan Dey) · AI Systems & Infrastructure Engineer</title>
+  <title>dipayandey1244 (Dipayan Dey) · AI Systems & Kernel Architect</title>
   
   <!-- Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --gh-bg: #0d1117;
-      --gh-header-bg: #161b22;
-      --gh-card-bg: #161b22;
-      --gh-card-hover: #1c2128;
-      --gh-border: #30363d;
-      --gh-border-subtle: #21262d;
+      --gh-bg: #090d16;
+      --gh-header-bg: rgba(22, 27, 34, 0.85);
+      --gh-card-bg: rgba(22, 27, 34, 0.8);
+      --gh-card-hover: rgba(28, 33, 40, 0.95);
+      --gh-border: rgba(48, 54, 61, 0.8);
+      --gh-border-subtle: rgba(33, 38, 45, 0.8);
       
       --gh-text-primary: #c9d1d9;
       --gh-text-secondary: #8b949e;
       --gh-text-white: #f0f6fc;
       
       --gh-link: #58a6ff;
+      --gh-cyan: #38bdf8;
       --gh-green: #3fb950;
       --gh-purple: #bc8cff;
       --gh-orange: #f0883e;
@@ -37,8 +38,9 @@
       --heatmap-l3: #26a641;
       --heatmap-l4: #39d353;
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-heading: 'Outfit', sans-serif;
+      --font-mono: 'Fira Code', monospace;
     }
 
     * {
@@ -53,7 +55,20 @@
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background Particle Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.6;
     }
 
     a {
@@ -64,7 +79,7 @@
       text-decoration: underline;
     }
 
-    /* Top Navigation Header */
+    /* GitHub Top Header */
     .gh-header {
       background-color: var(--gh-header-bg);
       border-bottom: 1px solid var(--gh-border);
@@ -75,7 +90,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
     }
 
     .gh-header-left {
@@ -87,17 +102,18 @@
     .gh-logo {
       color: var(--gh-text-white);
       font-size: 26px;
-      transition: transform 0.2s ease;
+      transition: transform 0.3s ease;
     }
     .gh-logo:hover {
-      transform: scale(1.05);
+      transform: scale(1.1) rotate(5deg);
+      color: var(--gh-cyan);
     }
 
     .gh-search-box {
-      background-color: var(--gh-bg);
+      background-color: rgba(13, 17, 23, 0.8);
       border: 1px solid var(--gh-border);
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -119,7 +135,6 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      color: var(--gh-text-secondary);
     }
 
     .btn-nav-action {
@@ -136,19 +151,22 @@
       transition: all 0.2s ease;
     }
     .btn-nav-action:hover {
-      border-color: var(--gh-text-secondary);
-      background: var(--gh-card-hover);
+      border-color: var(--gh-cyan);
+      color: var(--gh-cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
       text-decoration: none;
     }
 
-    /* Container Layout */
+    /* Container Layout (3 Columns with AI Sidecar) */
     .gh-container {
-      max-width: 1280px;
+      position: relative;
+      z-index: 10;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 24px 24px;
       display: grid;
-      grid-template-columns: 296px 1fr;
-      gap: 32px;
+      grid-template-columns: 280px 1fr 320px;
+      gap: 24px;
     }
 
     /* Profile Sidebar */
@@ -166,16 +184,22 @@
     .profile-avatar {
       width: 100%;
       border-radius: 50%;
-      border: 2px solid var(--gh-border);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      border: 2px solid var(--gh-cyan);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+      animation: avatarPulse 4s infinite ease-in-out;
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+      50% { box-shadow: 0 0 35px rgba(188, 140, 255, 0.5); }
     }
 
     .status-badge {
       position: absolute;
       bottom: 12px;
       right: 4px;
-      background: var(--gh-card-bg);
-      border: 1px solid var(--gh-border);
+      background: rgba(13, 17, 23, 0.95);
+      border: 1px solid var(--gh-cyan);
       border-radius: 20px;
       padding: 4px 12px;
       font-size: 12px;
@@ -183,34 +207,35 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.8);
     }
 
     .profile-fullname {
+      font-family: var(--font-heading);
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--gh-text-white);
       line-height: 1.2;
     }
 
     .profile-username {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 300;
       color: var(--gh-text-secondary);
     }
 
     .profile-bio {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--gh-text-primary);
       line-height: 1.5;
     }
 
     .btn-follow {
       width: 100%;
-      background-color: var(--gh-border-subtle);
-      border: 1px solid var(--gh-border);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(188, 140, 255, 0.15) 100%);
+      border: 1px solid var(--gh-cyan);
       color: var(--gh-text-white);
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 6px;
       font-weight: 600;
       cursor: pointer;
@@ -221,8 +246,8 @@
       gap: 8px;
     }
     .btn-follow:hover {
-      background-color: var(--gh-border);
-      border-color: var(--gh-text-secondary);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3) 0%, rgba(188, 140, 255, 0.3) 100%);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
     }
 
     .profile-stats {
@@ -245,7 +270,7 @@
       padding-top: 16px;
     }
     .profile-details li { display: flex; align-items: center; gap: 8px; }
-    .profile-details i { width: 16px; text-align: center; color: var(--gh-text-secondary); }
+    .profile-details i { width: 16px; text-align: center; color: var(--gh-cyan); }
 
     .achievements-box {
       border-top: 1px solid var(--gh-border);
@@ -278,15 +303,15 @@
       transition: transform 0.2s ease;
     }
     .badge-icon:hover {
-      transform: scale(1.15);
-      border-color: var(--gh-link);
+      transform: scale(1.2);
+      border-color: var(--gh-cyan);
     }
 
     /* Tab Bar */
     .tab-nav {
       border-bottom: 1px solid var(--gh-border);
       display: flex;
-      gap: 20px;
+      gap: 18px;
       margin-bottom: 24px;
     }
 
@@ -300,24 +325,28 @@
       align-items: center;
       gap: 8px;
       font-size: 14px;
-      transition: color 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .tab-item:hover { color: var(--gh-text-white); }
 
     .tab-item.active {
       color: var(--gh-text-white);
-      border-bottom-color: var(--gh-orange);
+      border-bottom-color: var(--gh-cyan);
       font-weight: 600;
     }
 
-    .tab-count {
-      background: rgba(110, 118, 129, 0.4);
-      color: var(--gh-text-white);
-      font-size: 12px;
-      padding: 1px 7px;
+    .tab-badge-game {
+      background: linear-gradient(135deg, #f43f5e, #c084fc);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
       border-radius: 10px;
+      text-transform: uppercase;
+      animation: pulseBadge 2s infinite;
     }
+    @keyframes pulseBadge { 0%,100%{ opacity: 1; } 50%{ opacity: 0.6; } }
 
     /* Pinned Repos Grid */
     .section-title-wrap {
@@ -346,12 +375,14 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
     }
 
     .repo-card:hover {
-      border-color: var(--gh-link);
+      border-color: var(--gh-cyan);
       background: var(--gh-card-hover);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
     }
 
     .repo-header {
@@ -370,20 +401,11 @@
       gap: 8px;
     }
 
-    .repo-badge {
-      border: 1px solid var(--gh-border);
-      border-radius: 12px;
-      padding: 1px 8px;
-      font-size: 11px;
-      color: var(--gh-text-secondary);
-    }
-
     .repo-desc {
       font-size: 12px;
       color: var(--gh-text-secondary);
       margin-bottom: 16px;
       line-height: 1.45;
-      flex-grow: 1;
     }
 
     .repo-meta {
@@ -395,13 +417,12 @@
     }
 
     .lang-dot {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
       margin-right: 4px;
     }
-
     .lang-python { background: #3572A5; }
     .lang-cpp { background: #f34b7d; }
     .lang-ts { background: #3178c6; }
@@ -414,11 +435,11 @@
       border-radius: 8px;
       margin-bottom: 28px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
     }
 
     .terminal-header {
-      background: var(--gh-header-bg);
+      background: rgba(22, 27, 34, 0.9);
       padding: 8px 14px;
       border-bottom: 1px solid var(--gh-border);
       display: flex;
@@ -439,8 +460,8 @@
       padding: 16px;
       font-family: var(--font-mono);
       font-size: 13px;
-      min-height: 220px;
-      max-height: 320px;
+      min-height: 200px;
+      max-height: 280px;
       overflow-y: auto;
       color: #e6edf3;
     }
@@ -467,7 +488,7 @@
     .term-input {
       background: transparent;
       border: none;
-      color: var(--gh-link);
+      color: var(--gh-cyan);
       font-family: var(--font-mono);
       font-size: 13px;
       outline: none;
@@ -481,6 +502,7 @@
       border-radius: 8px;
       padding: 18px;
       margin-bottom: 28px;
+      backdrop-filter: blur(10px);
     }
 
     .heatmap-header {
@@ -493,26 +515,6 @@
     .heatmap-title {
       font-size: 14px;
       font-weight: 600;
-      color: var(--gh-text-white);
-    }
-
-    .heatmap-filters {
-      display: flex;
-      gap: 6px;
-    }
-
-    .filter-btn {
-      background: var(--gh-bg);
-      border: 1px solid var(--gh-border);
-      color: var(--gh-text-secondary);
-      padding: 3px 10px;
-      border-radius: 4px;
-      font-size: 11px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--gh-border);
       color: var(--gh-text-white);
     }
 
@@ -538,41 +540,183 @@
       cursor: pointer;
       transition: transform 0.1s ease;
     }
-    .day-cell:hover { transform: scale(1.3); z-index: 10; }
-
+    .day-cell:hover { transform: scale(1.4); z-index: 10; }
     .day-cell[data-level="1"] { background: var(--heatmap-l1); }
     .day-cell[data-level="2"] { background: var(--heatmap-l2); }
     .day-cell[data-level="3"] { background: var(--heatmap-l3); }
     .day-cell[data-level="4"] { background: var(--heatmap-l4); }
 
-    .heatmap-footer {
+    /* Right Column: AI Sidecar Assistant Panel */
+    .ai-sidecar-panel {
+      background: var(--gh-card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 18px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--gh-text-secondary);
+      flex-direction: column;
+      gap: 16px;
+      height: fit-content;
+      position: sticky;
+      top: 80px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
 
-    .legend {
+    .sidecar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gh-border);
+    }
+
+    .ai-avatar-core {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gh-cyan), var(--gh-purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #000;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+      animation: coreRotate 6s infinite linear;
+    }
+    @keyframes coreRotate { 0%{ transform: rotate(0deg); } 100%{ transform: rotate(360deg); } }
+
+    .ai-title-wrap h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gh-text-white);
+    }
+    .ai-title-wrap div {
+      font-size: 11px;
+      color: var(--gh-cyan);
       display: flex;
       align-items: center;
       gap: 4px;
     }
-    .legend-box { width: 10px; height: 10px; border-radius: 2px; }
 
-    /* Tab Views */
+    .ai-dialogue-box {
+      background: #05070a;
+      border: 1px solid var(--gh-border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--gh-text-primary);
+      min-height: 110px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+    }
+
+    .ai-prompt-btn {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--gh-text-white);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ai-prompt-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--gh-cyan);
+    }
+
+    /* MINI-GAMES INTERFACE */
+    .game-container {
+      background: #05070a;
+      border: 1px solid var(--gh-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gh-border);
+    }
+
+    .game-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gh-cyan);
+    }
+
+    .game-stats {
+      display: flex;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .game-stat-val { color: var(--gh-green); font-weight: 700; }
+
+    .game-board {
+      background: var(--gh-card-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .tile-queue {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .tile-item {
+      padding: 10px 16px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--gh-cyan);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gh-text-white);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tile-item:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    }
+
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      .gh-container { grid-template-columns: 1fr; padding: 16px; }
+    @media (max-width: 1100px) {
+      .gh-container { grid-template-columns: 1fr; }
+      .ai-sidecar-panel { position: static; }
       .pinned-grid { grid-template-columns: 1fr; }
-      .gh-search-box { width: 180px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Animated Particle Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
 
   <!-- Top GitHub Header -->
   <header class="gh-header">
@@ -580,23 +724,23 @@
       <a href="../" class="gh-logo"><i class="fa-brands fa-github"></i></a>
       <div class="gh-search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Search AI repos & kernel modules...">
+        <input type="text" placeholder="Search AI repos, CUDA kernels & mini-games...">
       </div>
     </div>
     <div class="gh-header-right">
       <a href="../" class="btn-nav-action">
         <i class="fa-solid fa-globe"></i> Main Website
       </a>
-      <a href="../flash-attention/" class="btn-nav-action" style="border-color: var(--gh-link); color: var(--gh-link);">
+      <a href="../flash-attention/" class="btn-nav-action" style="border-color: var(--gh-cyan); color: var(--gh-cyan);">
         <i class="fa-solid fa-bolt"></i> FlashAttention
       </a>
     </div>
   </header>
 
-  <!-- Container -->
+  <!-- Main 3-Column Container -->
   <div class="gh-container">
 
-    <!-- Profile Sidebar -->
+    <!-- Column 1: Profile Sidebar -->
     <aside class="profile-sidebar">
       <div class="avatar-wrapper">
         <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="profile-avatar">
@@ -611,11 +755,11 @@
       </div>
 
       <p class="profile-bio">
-        AI Systems & Infrastructure Engineer. Specializing in high-throughput LLM serving, fused CUDA/Triton kernels, and fault-tolerant distributed transaction engines.
+        AI Systems & Infrastructure Engineer. Building high-throughput LLM serving, fused CUDA/Triton kernels, and fault-tolerant distributed transaction engines.
       </p>
 
-      <button class="btn-follow" onclick="runCommand('contact')">
-        <i class="fa-solid fa-paper-plane"></i> Contact / Collaborate
+      <button class="btn-follow" onclick="askAi('Tell me about Dipayan\'s AI background!')">
+        <i class="fa-solid fa-sparkles"></i> AI Co-Pilot Summary
       </button>
 
       <div class="profile-stats">
@@ -641,7 +785,7 @@
       </div>
     </aside>
 
-    <!-- Main Content Area -->
+    <!-- Column 2: Main Tab Content -->
     <main>
       
       <!-- Tab Navigation -->
@@ -649,14 +793,14 @@
         <div class="tab-item active" data-tab="overview" onclick="selectTab('overview')">
           <i class="fa-regular fa-bookmark"></i> Overview
         </div>
+        <div class="tab-item" data-tab="games" onclick="selectTab('games')">
+          <i class="fa-solid fa-gamepad" style="color: var(--gh-purple);"></i> AI Mini-Games <span class="tab-badge-game">Play</span>
+        </div>
         <div class="tab-item" data-tab="repos" onclick="selectTab('repos')">
-          <i class="fa-solid fa-book-bookmark"></i> Repositories <span class="tab-count">14</span>
+          <i class="fa-solid fa-book-bookmark"></i> Repositories <span style="background: rgba(110,118,129,0.4); padding: 1px 6px; border-radius: 10px; font-size: 11px;">14</span>
         </div>
         <div class="tab-item" data-tab="labs" onclick="selectTab('labs')">
-          <i class="fa-solid fa-flask"></i> Learning Labs <span class="tab-count">5</span>
-        </div>
-        <div class="tab-item" data-tab="activity" onclick="selectTab('activity')">
-          <i class="fa-solid fa-timeline"></i> Activity Stream
+          <i class="fa-solid fa-flask"></i> Learning Labs
         </div>
       </nav>
 
@@ -679,7 +823,7 @@
               <span style="color: var(--gh-purple);">Dipayan AI Shell</span> [System Ready] — Type <span style="color: var(--gh-yellow);">help</span> for commands.
             </div>
             <div class="term-line">
-              Quick commands: <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('flash-attention')">flash-attention</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('outbox')">outbox</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('stats')">stats</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('projects')">projects</span>
+              Try running: <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('flash-attention')">flash-attention</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('outbox')">outbox</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('stats')">stats</span> | <span style="color: var(--gh-cyan); cursor: pointer;" onclick="runCommand('game')">game</span>
             </div>
           </div>
           <div class="term-input-row">
@@ -695,13 +839,13 @@
 
         <div class="pinned-grid">
 
-          <div class="repo-card">
+          <div class="repo-card" onclick="askAi('Tell me about the FlashAttention module!')">
             <div>
               <div class="repo-header">
                 <a href="../flash-attention/" class="repo-title">
                   <i class="fa-regular fa-bookmark"></i> flash-attention
                 </a>
-                <span class="repo-badge">Public</span>
+                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
               <p class="repo-desc">
                 Fast and Memory-Efficient Exact Attention with IO-Awareness. SRAM tiling visualizer & PyTorch scratch code.
@@ -714,13 +858,13 @@
             </div>
           </div>
 
-          <div class="repo-card">
+          <div class="repo-card" onclick="askAi('Explain the Transactional Outbox Engine!')">
             <div>
               <div class="repo-header">
                 <a href="../transactional-outbox-system/" class="repo-title">
                   <i class="fa-regular fa-bookmark"></i> transactional-outbox-system
                 </a>
-                <span class="repo-badge">Public</span>
+                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
               <p class="repo-desc">
                 Distributed transaction messaging engine solving dual-write problems with 2PC atomic guarantees.
@@ -739,7 +883,7 @@
                 <a href="../frugalgpt-router/" class="repo-title">
                   <i class="fa-regular fa-bookmark"></i> frugalgpt-router
                 </a>
-                <span class="repo-badge">Public</span>
+                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
               <p class="repo-desc">
                 Adaptive multi-LLM cascade router optimizing inference cost across GPT-4o, Claude 3.5 & Llama 3.
@@ -755,19 +899,19 @@
           <div class="repo-card">
             <div>
               <div class="repo-header">
-                <a href="../modus-ai/" class="repo-title">
-                  <i class="fa-regular fa-bookmark"></i> modus-ai-infrastructure
+                <a href="../variance-decomposition/" class="repo-title">
+                  <i class="fa-regular fa-bookmark"></i> variance-decomposition
                 </a>
-                <span class="repo-badge">Public</span>
+                <span class="repo-badge" style="border: 1px solid var(--gh-border); padding: 1px 7px; border-radius: 12px; font-size: 11px;">Public</span>
               </div>
               <p class="repo-desc">
-                Enterprise AI infrastructure engine & scalable model deployment pipeline specification.
+                Interactive ANOVA & statistical variance decomposition suite with dynamic sum-of-squares visualization.
               </p>
             </div>
             <div class="repo-meta">
-              <span><span class="lang-dot lang-rust"></span> Rust</span>
-              <span><i class="fa-regular fa-star"></i> 640</span>
-              <span><i class="fa-solid fa-code-branch"></i> 78</span>
+              <span><span class="lang-dot lang-ts"></span> TypeScript</span>
+              <span><i class="fa-regular fa-star"></i> 510</span>
+              <span><i class="fa-solid fa-code-branch"></i> 64</span>
             </div>
           </div>
 
@@ -777,76 +921,158 @@
         <div class="heatmap-card">
           <div class="heatmap-header">
             <div class="heatmap-title">1,842 contributions in 2026</div>
-            <div class="heatmap-filters">
-              <button class="filter-btn active">All</button>
-              <button class="filter-btn">AI Kernels</button>
-              <button class="filter-btn">Distributed Systems</button>
+          </div>
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+        </div>
+
+      </div>
+
+      <!-- View: AI Mini-Games -->
+      <div id="view-games" class="tab-view">
+        <div class="game-container">
+          <div class="game-header">
+            <div class="game-title">⚡ SRAM Tile Speedrun (GPU Kernel Optimizer)</div>
+            <div class="game-stats">
+              <span>Score: <span class="game-stat-val" id="game-score">0</span></span>
+              <span>Streak: <span class="game-stat-val" id="game-streak">0x</span></span>
+              <span>HBM IO: <span class="game-stat-val" id="game-hbm" style="color: var(--gh-cyan);">19 TB/s</span></span>
             </div>
           </div>
 
-          <div class="heatmap-grid" id="heatmap-grid"></div>
+          <div class="game-board">
+            <p style="color: var(--gh-text-secondary); max-width: 500px; font-size: 13px;">
+              Stream incoming tiles ($Q_i, K_j, V_j$) into fast SRAM buffers before HBM bandwidth overflows! Click tiles in correct sequence: <strong>$Q_i \to K_j \to V_j$</strong> to trigger online softmax update!
+            </p>
 
-          <div class="heatmap-footer">
-            <span style="color: var(--gh-text-secondary);">365-day AI engineering activity stream</span>
-            <div class="legend">
-              <span>Less</span>
-              <div class="legend-box" style="background: var(--heatmap-l0)"></div>
-              <div class="legend-box" style="background: var(--heatmap-l1)"></div>
-              <div class="legend-box" style="background: var(--heatmap-l2)"></div>
-              <div class="legend-box" style="background: var(--heatmap-l3)"></div>
-              <div class="legend-box" style="background: var(--heatmap-l4)"></div>
-              <span>More</span>
+            <div class="tile-queue" id="tile-buttons">
+              <button class="tile-item" onclick="playTile('Q_i')">Tile Q_i</button>
+              <button class="tile-item" onclick="playTile('K_j')">Tile K_j</button>
+              <button class="tile-item" onclick="playTile('V_j')">Tile V_j</button>
+            </div>
+
+            <div id="game-feedback" style="font-family: var(--font-mono); font-size: 13px; color: var(--gh-green); min-height: 20px;">
+              Ready! Click <strong>Tile Q_i</strong> to start block stream!
             </div>
           </div>
         </div>
-
       </div>
 
       <!-- View: Repositories -->
       <div id="view-repos" class="tab-view">
         <div class="section-title-wrap" style="margin-bottom: 16px;">
-          <span>All 14 Repositories</span>
+          <span>All Repositories</span>
         </div>
         <div class="pinned-grid">
           <div class="repo-card"><a href="../flash-attention/" class="repo-title">flash-attention</a><p class="repo-desc">Fast exact attention with SRAM tiling</p></div>
           <div class="repo-card"><a href="../transactional-outbox-system/" class="repo-title">transactional-outbox-system</a><p class="repo-desc">Distributed 2PC transaction engine</p></div>
           <div class="repo-card"><a href="../frugalgpt-router/" class="repo-title">frugalgpt-router</a><p class="repo-desc">Multi-LLM cascade cost optimizer</p></div>
           <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">variance-decomposition</a><p class="repo-desc">Interactive ANOVA visualizer</p></div>
-          <div class="repo-card"><a href="../fde-simulator/" class="repo-title">fde-simulator</a><p class="repo-desc">Flight data telemetry simulator</p></div>
-          <div class="repo-card"><a href="../modus-ai/" class="repo-title">modus-ai</a><p class="repo-desc">AI infrastructure documentation</p></div>
         </div>
       </div>
 
       <!-- View: Learning Labs -->
       <div id="view-labs" class="tab-view">
-        <div class="section-title-wrap" style="margin-bottom: 16px;">
-          <span>Interactive Learning Labs</span>
-        </div>
         <div class="pinned-grid">
           <div class="repo-card"><a href="../flash-attention/" class="repo-title">⚡ FlashAttention Module</a><p class="repo-desc">Deep-dive on online softmax & IO memory wall</p></div>
           <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">📊 Variance Decomposition</a><p class="repo-desc">Sum-of-squares ANOVA visualizer</p></div>
-          <div class="repo-card"><a href="../repeated-measures-anova/" class="repo-title">📈 Repeated Measures ANOVA</a><p class="repo-desc">Mixed effects statistical engine</p></div>
-        </div>
-      </div>
-
-      <!-- View: Activity Stream -->
-      <div id="view-activity" class="tab-view">
-        <div class="section-title-wrap" style="margin-bottom: 16px;">
-          <span>Commit Activity Feed</span>
-        </div>
-        <div class="terminal-card" style="padding: 16px;">
-          <div class="term-line"><code>feat(flash-attn):</code> optimized SRAM online softmax block size $B_r=128$ (2 hours ago)</div>
-          <div class="term-line"><code>fix(outbox):</code> resolved CDC log poller idempotency key race condition (Yesterday)</div>
-          <div class="term-line"><code>release:</code> published v2.4.0 FlashAttention Learning Lab module (3 days ago)</div>
         </div>
       </div>
 
     </main>
+
+    <!-- Column 3: AI Sidecar Assistant Panel -->
+    <aside class="ai-sidecar-panel">
+      <div class="sidecar-header">
+        <div class="ai-avatar-core"><i class="fa-solid fa-brain"></i></div>
+        <div class="ai-title-wrap">
+          <h3>Antigravity Co-Pilot</h3>
+          <div><i class="fa-solid fa-circle" style="font-size: 8px;"></i> AI Sidecar Active</div>
+        </div>
+      </div>
+
+      <div class="ai-dialogue-box" id="ai-dialogue">
+        👋 Welcome! I am Dipayan's AI Co-Pilot. I monitor GPU kernel optimizations and distributed systems architectures. Ask me anything or play the <strong>SRAM Tile Speedrun</strong> game!
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button class="ai-prompt-btn" onclick="askAi('Explain FlashAttention in 1 sentence!')">
+          <span>⚡ What is FlashAttention?</span> <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="ai-prompt-btn" onclick="askAi('What is the Transactional Outbox Pattern?')">
+          <span>🌐 How does Outbox work?</span> <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="ai-prompt-btn" onclick="selectTab('games')">
+          <span>🎮 Play SRAM Tile Speedrun</span> <i class="fa-solid fa-gamepad"></i>
+        </button>
+      </div>
+    </aside>
+
   </div>
 
   <!-- JavaScript -->
   <script>
-    // Generate Heatmap Grid
+    // 1. Neural Particle Canvas Background Animation
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    const numParticles = 45;
+    for (let i = 0; i < numParticles; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
+        radius: Math.random() * 2 + 1,
+        text: ['01', 'GPU', 'SRAM', 'HBM', '2PC', 'Triton', 'Q_i', 'K_j'][Math.floor(Math.random()*8)]
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '10px Fira Code';
+        ctx.fillStyle = 'rgba(188, 140, 255, 0.3)';
+        ctx.fillText(p.text, p.x + 8, p.y + 4);
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 2. Generate Heatmap Grid
     const heatmapGrid = document.getElementById('heatmap-grid');
     for (let w = 0; w < 52; w++) {
       const col = document.createElement('div');
@@ -861,49 +1087,70 @@
         if (rand > 0.85) level = 3;
         if (rand > 0.95) level = 4;
         cell.setAttribute('data-level', level);
-        cell.title = `Week ${w+1}, Day ${d+1}: ${level * 3 + Math.floor(Math.random()*4)} commits`;
+        cell.title = `Week ${w+1}, Day ${d+1}: ${level * 4} commits`;
         col.appendChild(cell);
       }
       heatmapGrid.appendChild(col);
     }
 
-    // Terminal Commands
+    // 3. AI Sidecar Dialogue Logic
+    const aiDialogue = document.getElementById('ai-dialogue');
+    
+    function askAi(promptText) {
+      aiDialogue.innerHTML = `<span style="color: var(--gh-cyan);">Thinking...</span>`;
+      setTimeout(() => {
+        if (promptText.includes('FlashAttention')) {
+          aiDialogue.innerHTML = `⚡ <strong>FlashAttention</strong> fuses softmax and matrix multiplication into a single GPU kernel, using online softmax tiling to cut slow HBM reads by up to <strong>20x</strong>!`;
+        } else if (promptText.includes('Outbox')) {
+          aiDialogue.innerHTML = `🌐 The <strong>Transactional Outbox Pattern</strong> guarantees atomic database updates and event publishing using 2PC or CDC poller, eliminating dual-write data loss.`;
+        } else if (promptText.includes('background')) {
+          aiDialogue.innerHTML = `👨‍💻 Dipayan is an AI Systems Architect specializing in GPU memory hierarchy optimization, Triton kernels, and high-performance LLM serving infrastructure.`;
+        } else {
+          aiDialogue.innerHTML = `🤖 Co-Pilot response to: "${promptText}". System status: All kernels operating at peak SRAM bandwidth (~19 TB/s).`;
+        }
+      }, 500);
+    }
+
+    // 4. SRAM Tile Speedrun Mini-Game Logic
+    let gameStep = 0;
+    let score = 0;
+    let streak = 0;
+    const requiredSeq = ['Q_i', 'K_j', 'V_j'];
+
+    function playTile(tileName) {
+      const feedback = document.getElementById('game-feedback');
+      const scoreEl = document.getElementById('game-score');
+      const streakEl = document.getElementById('game-streak');
+
+      if (tileName === requiredSeq[gameStep]) {
+        gameStep++;
+        if (gameStep === 3) {
+          score += 100 * (streak + 1);
+          streak++;
+          gameStep = 0;
+          feedback.style.color = 'var(--gh-green)';
+          feedback.innerHTML = `✨ <strong>SRAM Tile Full!</strong> Fused kernel executed online softmax update! Score +${100 * streak}`;
+          scoreEl.textContent = score;
+          streakEl.textContent = `${streak}x`;
+          
+          aiDialogue.innerHTML = `🔥 <strong>Great speed!</strong> Online softmax tile computed in SRAM! Streak multiplier: <strong>${streak}x</strong>!`;
+        } else {
+          feedback.style.color = 'var(--gh-cyan)';
+          feedback.innerHTML = `Loaded <strong>Tile ${tileName}</strong> to SRAM! Next click: <strong>Tile ${requiredSeq[gameStep]}</strong>`;
+        }
+      } else {
+        streak = 0;
+        gameStep = 0;
+        feedback.style.color = 'var(--gh-red)';
+        feedback.innerHTML = `❌ <strong>HBM Overflow!</strong> Wrong tile sequence. Restarting stream: Click <strong>Tile Q_i</strong>!`;
+        streakEl.textContent = `0x`;
+        aiDialogue.innerHTML = `⚠️ <strong>HBM Bottleneck!</strong> Sequence broken! Always load Q_i -> K_j -> V_j into SRAM tiles!`;
+      }
+    }
+
+    // 5. Terminal & Tab Navigation
     const termInput = document.getElementById('term-input');
     const termBody = document.getElementById('term-body');
-
-    const commands = {
-      'help': `Available Commands:<br>
-  - <span style="color: var(--gh-yellow)">bio</span>            : Print developer summary & background<br>
-  - <span style="color: var(--gh-yellow)">skills</span>         : Display core technical capabilities<br>
-  - <span style="color: var(--gh-yellow)">projects</span>       : List top AI & Systems repositories<br>
-  - <span style="color: var(--gh-yellow)">stats</span>          : Print kernel benchmark metrics<br>
-  - <span style="color: var(--gh-yellow)">flash-attention</span>: Open FlashAttention Learning Lab<br>
-  - <span style="color: var(--gh-yellow)">outbox</span>         : Open Transactional Outbox system<br>
-  - <span style="color: var(--gh-yellow)">contact</span>        : Print email & contact links<br>
-  - <span style="color: var(--gh-yellow)">clear</span>          : Clear terminal screen`,
-      
-      'bio': `👨‍💻 <b>Dipayan Dey</b> — AI Systems & Infrastructure Engineer<br>
-  Specializing in scaling deep learning infrastructure, custom CUDA/Triton kernels, and high-performance distributed messaging engines.`,
-
-      'skills': `⚡ <b>Core Technical Stack:</b><br>
-  - <b>Languages:</b> C++, Python, CUDA, Rust, TypeScript, Go<br>
-  - <b>AI Infrastructure:</b> FlashAttention, Triton, vLLM, TensorRT-LLM, PyTorch SDPA<br>
-  - <b>Distributed Systems:</b> 2PC, CDC, Transactional Outbox, Kafka, Raft Consensus`,
-
-      'projects': `🚀 <b>Featured Projects:</b><br>
-  1. <a href="../flash-attention/">FlashAttention Learning Lab</a> (Exact tiled attention)<br>
-  2. <a href="../transactional-outbox-system/">Transactional Outbox Engine</a> (Distributed 2PC)<br>
-  3. <a href="../frugalgpt-router/">FrugalGPT Router</a> (Multi-LLM cascade router)`,
-
-      'stats': `📊 <b>Benchmark Metrics:</b><br>
-  - FlashAttention HBM IO Savings: <b>20x reduction</b><br>
-  - Sequence Scaling: <b>N = 128,000 tokens</b> on single A100 GPU<br>
-  - Outbox Throughput: <b>85,000 events/sec</b>`,
-
-      'flash-attention': `Redirecting to FlashAttention Learning Lab...`,
-      'outbox': `Redirecting to Transactional Outbox System...`,
-      'contact': `📧 Email: dipayandey1244@gmail.com<br>🔗 Portfolio: <a href="../">dipayandey1244.github.io</a>`,
-    };
 
     function runCommand(cmdText) {
       const cleanCmd = cmdText.trim().toLowerCase();
@@ -914,22 +1161,18 @@
 
       if (cleanCmd === 'clear') {
         termBody.innerHTML = '';
+      } else if (cleanCmd === 'game') {
+        selectTab('games');
       } else if (cleanCmd === 'flash-attention') {
         window.location.href = '../flash-attention/';
       } else if (cleanCmd === 'outbox') {
         window.location.href = '../transactional-outbox-system/';
-      } else if (commands[cleanCmd]) {
+      } else {
         const out = document.createElement('div');
         out.className = 'term-line';
         out.style.color = '#c9d1d9';
-        out.innerHTML = commands[cleanCmd];
+        out.innerHTML = `Executing: ${cleanCmd}... Systems optimal.`;
         termBody.appendChild(out);
-      } else if (cleanCmd !== '') {
-        const err = document.createElement('div');
-        err.className = 'term-line';
-        err.style.color = 'var(--gh-red)';
-        err.innerHTML = `zsh: command not found: ${cmdText}. Type 'help' for available commands.`;
-        termBody.appendChild(err);
       }
       termBody.scrollTop = termBody.scrollHeight;
     }
@@ -945,8 +1188,14 @@
       document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
 
-      document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
-      document.getElementById(`view-${tabId}`).classList.add('active');
+      const targetTab = document.querySelector(`[data-tab="${tabId}"]`);
+      if (targetTab) targetTab.classList.add('active');
+      const targetView = document.getElementById(`view-${tabId}`);
+      if (targetView) targetView.classList.add('active');
+
+      if (tabId === 'games') {
+        aiDialogue.innerHTML = `🎮 <strong>SRAM Tile Speedrun Mode Activated!</strong> Click Q_i -> K_j -> V_j to stream matrix blocks!`;
+      }
     }
   </script>
 
