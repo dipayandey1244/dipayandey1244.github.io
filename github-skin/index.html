@@ -5,32 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dipayandey1244 (Dipayan Dey) · AI Systems & Kernel Architect</title>
   
-  <!-- Fonts & Font Awesome Icons -->
+  <!-- Premium Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg-dark: #080b11;
-      --bg-card: rgba(15, 20, 31, 0.65);
-      --bg-card-hover: rgba(22, 30, 46, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(56, 189, 248, 0.3);
+      /* Premium Obsidian Palette (Linear/Vercel Aesthetic) */
+      --bg-dark: #030508;
+      --bg-surface: #0b0f17;
+      --bg-surface-elevated: #111723;
+      --bg-card: rgba(11, 15, 23, 0.75);
+      --bg-card-hover: rgba(17, 23, 35, 0.95);
       
-      --text-main: #f1f5f9;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.4);
+      --border-purple: rgba(168, 85, 247, 0.4);
+
+      /* High-Contrast Premium Text Tokens */
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      
+
+      /* Vibrant Tailored Accent Colors */
       --cyan: #38bdf8;
-      --indigo: #818cf8;
+      --indigo: #6366f1;
+      --purple: #a855f7;
       --emerald: #34d399;
-      --purple: #c084fc;
       --amber: #fbbf24;
       --rose: #f43f5e;
 
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-heading: 'Outfit', sans-serif;
       --font-mono: 'Fira Code', monospace;
     }
@@ -43,135 +51,141 @@
 
     body {
       background-color: var(--bg-dark);
-      color: var(--text-main);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Ambient Subtle Background Canvas */
+    /* Radial Ambient Background Glow */
+    #ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: 
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     #ambient-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
-      opacity: 0.5;
+      opacity: 0.4;
     }
 
     a {
       color: var(--cyan);
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition: all 0.2s ease;
     }
     a:hover {
       color: #7dd3fc;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
     }
 
-    /* Header Bar */
+    /* Premium Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 11, 17, 0.8);
-      backdrop-filter: blur(16px);
+      background: rgba(3, 5, 8, 0.85);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 36px;
+      padding: 14px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
     }
 
     .brand-logo {
       font-family: var(--font-heading);
       font-size: 20px;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 10px;
+      letter-spacing: -0.02em;
     }
-
-    .brand-logo i {
-      color: var(--cyan);
-      font-size: 22px;
-    }
+    .brand-logo i { color: var(--cyan); }
 
     .search-pill {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 13px;
-      color: var(--text-muted);
-      width: 300px;
+      color: var(--text-secondary);
+      width: 320px;
+      transition: border-color 0.2s ease;
+    }
+    .search-pill:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
     }
 
     .search-pill input {
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text-main);
+      color: var(--text-primary);
       font-size: 13px;
       width: 100%;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-clean {
-      background: var(--bg-card);
+    .btn-premium {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 6px 14px;
+      color: var(--text-primary);
+      padding: 7px 16px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .btn-clean:hover {
+    .btn-premium:hover {
       border-color: var(--cyan);
       color: var(--cyan);
       transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
     }
 
-    /* Main Grid Layout */
+    /* Main Container Layout */
     .app-layout {
       position: relative;
       z-index: 10;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 32px 36px;
+      padding: 36px 40px;
       display: grid;
       grid-template-columns: 280px 1fr 340px;
-      gap: 32px;
+      gap: 36px;
     }
 
-    /* Sidebar Profile */
+    /* Sidebar Profile Card */
     .profile-card {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .avatar-frame {
@@ -182,103 +196,106 @@
     .avatar-img {
       width: 100%;
       border-radius: 20px;
-      border: 1px solid var(--border-accent);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 16px 40px -10px rgba(0,0,0,0.8), 0 0 30px rgba(56, 189, 248, 0.2);
     }
 
     .status-pill {
       position: absolute;
-      bottom: -10px;
+      bottom: -12px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0b0f19;
-      border: 1px solid var(--border-accent);
-      padding: 4px 12px;
+      background: #06090e;
+      border: 1px solid var(--border-glow);
+      padding: 5px 14px;
       border-radius: 20px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--emerald);
       white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.8);
     }
 
     .profile-name {
       font-family: var(--font-heading);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.2;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
     .profile-tag {
       font-size: 14px;
       color: var(--cyan);
       font-family: var(--font-mono);
+      font-weight: 500;
     }
 
     .profile-bio {
       font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
     .social-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       border-top: 1px solid var(--border-subtle);
-      padding-top: 16px;
+      padding-top: 20px;
     }
     .social-links li { display: flex; align-items: center; gap: 10px; }
-    .social-links i { width: 16px; color: var(--cyan); text-align: center; }
+    .social-links i { width: 18px; color: var(--cyan); text-align: center; }
 
-    /* Center Section - Tabs & Cards */
+    /* Center Navigation Tabs & Grid */
     .tab-bar {
       display: flex;
       gap: 12px;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
-      margin-bottom: 24px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
     }
 
     .tab-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       background: transparent;
       border: 1px solid transparent;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .tab-btn:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .tab-btn.active {
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--border-glow);
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);
     }
 
-    .section-title {
+    .section-header-title {
       font-family: var(--font-heading);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 16px;
+      color: var(--text-primary);
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -287,112 +304,104 @@
     .grid-cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 32px;
+      gap: 18px;
+      margin-bottom: 36px;
     }
 
     .card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(20px);
     }
 
     .card-item:hover {
       border-color: var(--cyan);
       background: var(--bg-card-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px -5px rgba(56, 189, 248, 0.2);
     }
 
     .card-title {
       font-family: var(--font-heading);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--cyan);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .card-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .badge-lang {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-    .dot-python { background: #3572A5; }
-    .dot-cpp { background: #f34b7d; }
-    .dot-ts { background: #3178c6; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-python { background: #38bdf8; }
+    .dot-cpp { background: #f43f5e; }
+    .dot-ts { background: #a855f7; }
 
-    /* Interactive Terminal */
+    /* Interactive Code Terminal */
     .terminal-container {
-      background: #04060a;
+      background: #020408;
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 32px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      margin-bottom: 36px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
     }
 
     .terminal-bar {
       background: rgba(255, 255, 255, 0.03);
-      padding: 8px 16px;
+      padding: 10px 18px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .terminal-output {
-      padding: 18px;
+      padding: 20px;
       font-family: var(--font-mono);
       font-size: 13px;
-      height: 180px;
+      height: 190px;
       overflow-y: auto;
-      line-height: 1.6;
+      line-height: 1.65;
+      color: var(--text-secondary);
     }
 
     .terminal-input-bar {
       display: flex;
       align-items: center;
       background: #000;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -410,17 +419,17 @@
     .heatmap-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 32px;
-      backdrop-filter: blur(16px);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 36px;
+      backdrop-filter: blur(20px);
     }
 
     .heatmap-grid {
       display: grid;
       grid-template-columns: repeat(52, 1fr);
       gap: 3px;
-      margin-top: 12px;
+      margin-top: 14px;
       overflow-x: auto;
     }
 
@@ -434,74 +443,75 @@
       width: 11px;
       height: 11px;
       border-radius: 2px;
-      background: #121824;
+      background: #0d121c;
       transition: transform 0.1s ease;
     }
     .heatmap-cell:hover { transform: scale(1.4); }
-    .heatmap-cell[data-v="1"] { background: #0e4429; }
-    .heatmap-cell[data-v="2"] { background: #006d32; }
-    .heatmap-cell[data-v="3"] { background: #26a641; }
-    .heatmap-cell[data-v="4"] { background: #39d353; }
+    .heatmap-cell[data-v="1"] { background: #064e3b; }
+    .heatmap-cell[data-v="2"] { background: #047857; }
+    .heatmap-cell[data-v="3"] { background: #10b981; }
+    .heatmap-cell[data-v="4"] { background: #34d399; }
 
-    /* Right Column: Sleek AI Co-Pilot Panel */
+    /* Right Column: Premium AI Co-Pilot Card */
     .ai-copilot-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-accent);
-      border-radius: 14px;
-      padding: 20px;
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       position: sticky;
-      top: 90px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      top: 95px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 16px 45px -10px rgba(0,0,0,0.8), 0 0 30px rgba(56, 189, 248, 0.15);
     }
 
     .copilot-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
+      gap: 14px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .copilot-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--cyan), var(--purple));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
       color: #000;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
     }
 
     .copilot-title {
       font-family: var(--font-heading);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--text-primary);
     }
     .copilot-status {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--emerald);
+      font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .copilot-chat {
-      background: #04060a;
+      background: #020408;
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text-muted);
-      min-height: 120px;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      min-height: 130px;
       max-height: 220px;
       overflow-y: auto;
       font-family: var(--font-mono);
@@ -510,10 +520,11 @@
     .prompt-chip {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s ease;
@@ -523,39 +534,40 @@
     }
 
     .prompt-chip:hover {
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(56, 189, 248, 0.12);
       border-color: var(--cyan);
       color: var(--cyan);
+      transform: translateX(2px);
     }
 
-    /* Mini-Game Container */
+    /* Game Section */
     .game-wrapper {
-      background: #04060a;
+      background: #020408;
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 32px;
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 36px;
     }
 
     .game-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .game-title-text {
       font-family: var(--font-heading);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--cyan);
     }
 
     .game-score-pill {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--emerald);
       font-weight: 700;
     }
@@ -563,37 +575,37 @@
     .game-arena {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 24px;
+      border-radius: 12px;
+      padding: 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
     .tile-btn-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
     }
 
     .tile-btn {
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(56, 189, 248, 0.12);
       border: 1px solid var(--cyan);
-      color: var(--text-main);
-      padding: 10px 18px;
-      border-radius: 8px;
+      color: var(--text-primary);
+      padding: 12px 22px;
+      border-radius: 10px;
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .tile-btn:hover {
-      background: rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.3);
       transform: scale(1.08);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
     }
 
     .tab-view { display: none; }
@@ -609,35 +621,36 @@
 </head>
 <body>
 
-  <!-- Subtle Ambient Canvas -->
+  <!-- Ambient Glowing Backdrop -->
+  <div id="ambient-glow"></div>
   <canvas id="ambient-canvas"></canvas>
 
-  <!-- Clean Top Bar -->
+  <!-- App Header -->
   <header class="app-header">
-    <div class="header-left">
-      <a href="../" class="brand-logo">
-        <i class="fa-solid fa-atom"></i>
-        <span>dipayandey1244</span>
-      </a>
-      <div class="search-pill">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="Search AI kernels & architecture modules...">
-      </div>
+    <div class="brand-logo">
+      <i class="fa-solid fa-atom"></i>
+      <span>dipayandey1244</span>
     </div>
-    <div class="header-right">
-      <a href="../" class="btn-clean">
+
+    <div class="search-pill">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search AI kernels & architecture modules...">
+    </div>
+
+    <div style="display: flex; gap: 12px;">
+      <a href="../" class="btn-premium">
         <i class="fa-solid fa-globe"></i> Website
       </a>
-      <a href="../flash-attention/" class="btn-clean" style="border-color: var(--cyan); color: var(--cyan);">
+      <a href="../flash-attention/" class="btn-premium" style="border-color: var(--cyan); color: var(--cyan);">
         <i class="fa-solid fa-bolt"></i> FlashAttention
       </a>
     </div>
   </header>
 
-  <!-- Layout Container -->
+  <!-- App Layout -->
   <div class="app-layout">
 
-    <!-- Profile Sidebar -->
+    <!-- Sidebar Profile -->
     <aside class="profile-card">
       <div class="avatar-frame">
         <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="avatar-img">
@@ -646,7 +659,7 @@
         </div>
       </div>
 
-      <div style="margin-top: 8px;">
+      <div style="margin-top: 10px;">
         <h1 class="profile-name">Dipayan Dey</h1>
         <div class="profile-tag">@dipayandey1244</div>
       </div>
@@ -663,7 +676,7 @@
       </ul>
     </aside>
 
-    <!-- Center Section -->
+    <!-- Main Content -->
     <main>
       
       <!-- Tab Navigation -->
@@ -682,7 +695,7 @@
       <!-- View: Overview -->
       <div id="view-overview" class="tab-view active">
 
-        <!-- Terminal Widget -->
+        <!-- Code Terminal -->
         <div class="terminal-container">
           <div class="terminal-bar">
             <span>dipayan-ai-cli v2.4</span>
@@ -699,7 +712,7 @@
         </div>
 
         <!-- Featured Projects Grid -->
-        <div class="section-title">
+        <div class="section-header-title">
           <span>Featured AI & Systems Modules</span>
         </div>
 
@@ -707,10 +720,8 @@
 
           <div class="card-item" onclick="promptAi('Tell me about FlashAttention!')">
             <div>
-              <div class="card-header">
-                <a href="../flash-attention/" class="card-title">
-                  <i class="fa-solid fa-bolt"></i> flash-attention
-                </a>
+              <div class="card-title">
+                <i class="fa-solid fa-bolt"></i> flash-attention
               </div>
               <p class="card-desc">
                 Fast exact attention with SRAM tiling & online softmax updates. Eliminates $O(N^2)$ HBM memory writes.
@@ -725,10 +736,8 @@
 
           <div class="card-item" onclick="promptAi('Explain Transactional Outbox!')">
             <div>
-              <div class="card-header">
-                <a href="../transactional-outbox-system/" class="card-title">
-                  <i class="fa-solid fa-network-wired"></i> transactional-outbox
-                </a>
+              <div class="card-title">
+                <i class="fa-solid fa-network-wired"></i> transactional-outbox
               </div>
               <p class="card-desc">
                 Distributed 2PC transaction engine resolving dual-write anomalies with CDC log sequence polling.
@@ -743,10 +752,8 @@
 
           <div class="card-item">
             <div>
-              <div class="card-header">
-                <a href="../frugalgpt-router/" class="card-title">
-                  <i class="fa-solid fa-route"></i> frugalgpt-router
-                </a>
+              <div class="card-title">
+                <i class="fa-solid fa-route"></i> frugalgpt-router
               </div>
               <p class="card-desc">
                 Multi-LLM cascade router optimizing inference cost across GPT-4o, Claude 3.5 & Llama 3.
@@ -760,10 +767,8 @@
 
           <div class="card-item">
             <div>
-              <div class="card-header">
-                <a href="../variance-decomposition/" class="card-title">
-                  <i class="fa-solid fa-chart-pie"></i> variance-decomposition
-                </a>
+              <div class="card-title">
+                <i class="fa-solid fa-chart-pie"></i> variance-decomposition
               </div>
               <p class="card-desc">
                 Interactive ANOVA statistical suite visualizing sum-of-squares partitioning.
@@ -777,9 +782,9 @@
 
         </div>
 
-        <!-- Heatmap -->
+        <!-- Heatmap Card -->
         <div class="heatmap-card">
-          <div class="section-title" style="margin-bottom: 8px;">
+          <div class="section-header-title" style="margin-bottom: 8px;">
             <span>1,842 Contributions in 2026</span>
           </div>
           <div class="heatmap-grid" id="hm-grid"></div>
@@ -798,7 +803,7 @@
           </div>
 
           <div class="game-arena">
-            <p style="color: var(--text-muted); font-size: 13px; max-width: 480px;">
+            <p style="color: var(--text-secondary); font-size: 13.5px; max-width: 500px;">
               Stream tiles into fast SRAM before HBM bandwidth overflows! Sequence order: <strong>$Q_i \to K_j \to V_j$</strong> to trigger online softmax update!
             </p>
 
@@ -825,7 +830,7 @@
 
     </main>
 
-    <!-- Right Section: AI Co-Pilot Panel -->
+    <!-- Right AI Co-Pilot Panel -->
     <aside class="ai-copilot-card">
       <div class="copilot-header">
         <div class="copilot-avatar"><i class="fa-solid fa-robot"></i></div>
@@ -839,7 +844,7 @@
         👋 Hi! I am Dipayan's AI Co-Pilot. I track kernel benchmark metrics and system architecture. Ask me a question or try the <strong>SRAM Speedrun</strong> game!
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
         <div class="prompt-chip" onclick="promptAi('Explain FlashAttention!')">
           <span>⚡ What is FlashAttention?</span> <i class="fa-solid fa-chevron-right"></i>
         </div>
@@ -856,7 +861,7 @@
 
   <!-- JavaScript -->
   <script>
-    // 1. Subtle Ambient Particle Canvas
+    // 1. Subtle Canvas
     const canvas = document.getElementById('ambient-canvas');
     const ctx = canvas.getContext('2d');
     
@@ -868,12 +873,12 @@
     window.addEventListener('resize', resize);
 
     const particles = [];
-    for (let i = 0; i < 35; i++) {
+    for (let i = 0; i < 30; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
         r: Math.random() * 1.5 + 1
       });
     }
@@ -888,7 +893,7 @@
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -896,8 +901,8 @@
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 100) {
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.1 * (1 - dist / 100)})`;
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.08 * (1 - dist / 110)})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -943,10 +948,10 @@
         } else {
           copilotBox.innerHTML = `🤖 Co-Pilot response: "${msg}". All GPU kernel streams optimal!`;
         }
-      }, 400);
+      }, 350);
     }
 
-    // 4. SRAM Game Logic
+    // 4. Game Logic
     let gameStep = 0;
     let sc = 0;
     let st = 0;
