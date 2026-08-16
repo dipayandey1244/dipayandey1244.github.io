@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dipayandey1244 (Dipayan Dey) · AI Systems & Infrastructure Engineer</title>
+  
+  <!-- Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --gh-bg: #0d1117;
+      --gh-header-bg: #161b22;
+      --gh-card-bg: #161b22;
+      --gh-card-hover: #1c2128;
+      --gh-border: #30363d;
+      --gh-border-subtle: #21262d;
+      
+      --gh-text-primary: #c9d1d9;
+      --gh-text-secondary: #8b949e;
+      --gh-text-white: #f0f6fc;
+      
+      --gh-link: #58a6ff;
+      --gh-green: #3fb950;
+      --gh-purple: #bc8cff;
+      --gh-orange: #f0883e;
+      --gh-red: #f85149;
+      --gh-yellow: #d29922;
+
+      --heatmap-l0: #161b22;
+      --heatmap-l1: #0e4429;
+      --heatmap-l2: #006d32;
+      --heatmap-l3: #26a641;
+      --heatmap-l4: #39d353;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--gh-bg);
+      color: var(--gh-text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gh-link);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Navigation Header */
+    .gh-header {
+      background-color: var(--gh-header-bg);
+      border-bottom: 1px solid var(--gh-border);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .gh-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gh-logo {
+      color: var(--gh-text-white);
+      font-size: 26px;
+      transition: transform 0.2s ease;
+    }
+    .gh-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .gh-search-box {
+      background-color: var(--gh-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gh-text-secondary);
+      font-size: 13px;
+      width: 320px;
+    }
+
+    .gh-search-box input {
+      background: transparent;
+      border: none;
+      color: var(--gh-text-white);
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+    }
+
+    .gh-header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--gh-text-secondary);
+    }
+
+    .btn-nav-action {
+      color: var(--gh-text-white);
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid var(--gh-border);
+      background: var(--gh-card-bg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-nav-action:hover {
+      border-color: var(--gh-text-secondary);
+      background: var(--gh-card-hover);
+      text-decoration: none;
+    }
+
+    /* Container Layout */
+    .gh-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px;
+      display: grid;
+      grid-template-columns: 296px 1fr;
+      gap: 32px;
+    }
+
+    /* Profile Sidebar */
+    .profile-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .profile-avatar {
+      width: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--gh-border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .status-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 4px;
+      background: var(--gh-card-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--gh-text-white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .profile-fullname {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gh-text-white);
+      line-height: 1.2;
+    }
+
+    .profile-username {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--gh-text-secondary);
+    }
+
+    .profile-bio {
+      font-size: 14px;
+      color: var(--gh-text-primary);
+      line-height: 1.5;
+    }
+
+    .btn-follow {
+      width: 100%;
+      background-color: var(--gh-border-subtle);
+      border: 1px solid var(--gh-border);
+      color: var(--gh-text-white);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-follow:hover {
+      background-color: var(--gh-border);
+      border-color: var(--gh-text-secondary);
+    }
+
+    .profile-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--gh-text-secondary);
+    }
+    .profile-stats strong { color: var(--gh-text-white); }
+
+    .profile-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gh-text-secondary);
+      border-top: 1px solid var(--gh-border);
+      padding-top: 16px;
+    }
+    .profile-details li { display: flex; align-items: center; gap: 8px; }
+    .profile-details i { width: 16px; text-align: center; color: var(--gh-text-secondary); }
+
+    .achievements-box {
+      border-top: 1px solid var(--gh-border);
+      padding-top: 16px;
+    }
+    .achievements-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gh-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .badge-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gh-card-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .badge-icon:hover {
+      transform: scale(1.15);
+      border-color: var(--gh-link);
+    }
+
+    /* Tab Bar */
+    .tab-nav {
+      border-bottom: 1px solid var(--gh-border);
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .tab-item {
+      padding: 10px 4px;
+      font-weight: 500;
+      color: var(--gh-text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .tab-item:hover { color: var(--gh-text-white); }
+
+    .tab-item.active {
+      color: var(--gh-text-white);
+      border-bottom-color: var(--gh-orange);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      background: rgba(110, 118, 129, 0.4);
+      color: var(--gh-text-white);
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* Pinned Repos Grid */
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gh-text-white);
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .repo-card {
+      background: var(--gh-card-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .repo-card:hover {
+      border-color: var(--gh-link);
+      background: var(--gh-card-hover);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .repo-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gh-link);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .repo-badge {
+      border: 1px solid var(--gh-border);
+      border-radius: 12px;
+      padding: 1px 8px;
+      font-size: 11px;
+      color: var(--gh-text-secondary);
+    }
+
+    .repo-desc {
+      font-size: 12px;
+      color: var(--gh-text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.45;
+      flex-grow: 1;
+    }
+
+    .repo-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--gh-text-secondary);
+    }
+
+    .lang-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .lang-python { background: #3572A5; }
+    .lang-cpp { background: #f34b7d; }
+    .lang-ts { background: #3178c6; }
+    .lang-rust { background: #dea584; }
+
+    /* Interactive AI Terminal */
+    .terminal-card {
+      background: #05070a;
+      border: 1px solid var(--gh-border);
+      border-radius: 8px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .terminal-header {
+      background: var(--gh-header-bg);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--gh-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gh-text-secondary);
+    }
+
+    .terminal-dots { display: flex; gap: 6px; }
+    .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .terminal-body {
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      min-height: 220px;
+      max-height: 320px;
+      overflow-y: auto;
+      color: #e6edf3;
+    }
+
+    .term-line {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .term-prompt {
+      color: var(--gh-green);
+      margin-right: 8px;
+      font-weight: 600;
+    }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      background: #000;
+      padding: 10px 16px;
+      border-top: 1px solid var(--gh-border);
+    }
+
+    .term-input {
+      background: transparent;
+      border: none;
+      color: var(--gh-link);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      flex-grow: 1;
+    }
+
+    /* Contribution Heatmap */
+    .heatmap-card {
+      background: var(--gh-card-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 28px;
+    }
+
+    .heatmap-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .heatmap-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gh-text-white);
+    }
+
+    .heatmap-filters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: var(--gh-bg);
+      border: 1px solid var(--gh-border);
+      color: var(--gh-text-secondary);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gh-border);
+      color: var(--gh-text-white);
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(52, 1fr);
+      gap: 3px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .heatmap-col {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .day-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--heatmap-l0);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .day-cell:hover { transform: scale(1.3); z-index: 10; }
+
+    .day-cell[data-level="1"] { background: var(--heatmap-l1); }
+    .day-cell[data-level="2"] { background: var(--heatmap-l2); }
+    .day-cell[data-level="3"] { background: var(--heatmap-l3); }
+    .day-cell[data-level="4"] { background: var(--heatmap-l4); }
+
+    .heatmap-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gh-text-secondary);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-box { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Tab Views */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .gh-container { grid-template-columns: 1fr; padding: 16px; }
+      .pinned-grid { grid-template-columns: 1fr; }
+      .gh-search-box { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top GitHub Header -->
+  <header class="gh-header">
+    <div class="gh-header-left">
+      <a href="../" class="gh-logo"><i class="fa-brands fa-github"></i></a>
+      <div class="gh-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search AI repos & kernel modules...">
+      </div>
+    </div>
+    <div class="gh-header-right">
+      <a href="../" class="btn-nav-action">
+        <i class="fa-solid fa-globe"></i> Main Website
+      </a>
+      <a href="../flash-attention/" class="btn-nav-action" style="border-color: var(--gh-link); color: var(--gh-link);">
+        <i class="fa-solid fa-bolt"></i> FlashAttention
+      </a>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="gh-container">
+
+    <!-- Profile Sidebar -->
+    <aside class="profile-sidebar">
+      <div class="avatar-wrapper">
+        <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="profile-avatar">
+        <div class="status-badge">
+          <span>🟢</span> <span>Scaling LLM Kernels</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="profile-fullname">Dipayan Dey</h1>
+        <div class="profile-username">dipayandey1244</div>
+      </div>
+
+      <p class="profile-bio">
+        AI Systems & Infrastructure Engineer. Specializing in high-throughput LLM serving, fused CUDA/Triton kernels, and fault-tolerant distributed transaction engines.
+      </p>
+
+      <button class="btn-follow" onclick="runCommand('contact')">
+        <i class="fa-solid fa-paper-plane"></i> Contact / Collaborate
+      </button>
+
+      <div class="profile-stats">
+        <span><i class="fa-solid fa-users"></i> <strong>1.4k</strong> followers</span> · 
+        <span><strong>180</strong> following</span>
+      </div>
+
+      <ul class="profile-details">
+        <li><i class="fa-solid fa-building"></i> Antigravity AI Labs</li>
+        <li><i class="fa-solid fa-location-dot"></i> San Francisco / Remote</li>
+        <li><i class="fa-solid fa-link"></i> <a href="../" target="_blank">dipayandey1244.github.io</a></li>
+        <li><i class="fa-brands fa-twitter"></i> <a href="https://x.com" target="_blank">@dipayan_ai</a></li>
+      </ul>
+
+      <div class="achievements-box">
+        <div class="achievements-title">Achievements</div>
+        <div class="badge-grid">
+          <div class="badge-icon" title="Arctic Code Vault Contributor">❄️</div>
+          <div class="badge-icon" title="GPU Kernel Architect">⚡</div>
+          <div class="badge-icon" title="Distributed Systems Guild">🌐</div>
+          <div class="badge-icon" title="Open Source AI Sponsor">💖</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      
+      <!-- Tab Navigation -->
+      <nav class="tab-nav">
+        <div class="tab-item active" data-tab="overview" onclick="selectTab('overview')">
+          <i class="fa-regular fa-bookmark"></i> Overview
+        </div>
+        <div class="tab-item" data-tab="repos" onclick="selectTab('repos')">
+          <i class="fa-solid fa-book-bookmark"></i> Repositories <span class="tab-count">14</span>
+        </div>
+        <div class="tab-item" data-tab="labs" onclick="selectTab('labs')">
+          <i class="fa-solid fa-flask"></i> Learning Labs <span class="tab-count">5</span>
+        </div>
+        <div class="tab-item" data-tab="activity" onclick="selectTab('activity')">
+          <i class="fa-solid fa-timeline"></i> Activity Stream
+        </div>
+      </nav>
+
+      <!-- View: Overview -->
+      <div id="view-overview" class="tab-view active">
+
+        <!-- AI Terminal Widget -->
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <div class="term-dot dot-red"></div>
+              <div class="term-dot dot-yellow"></div>
+              <div class="term-dot dot-green"></div>
+            </div>
+            <div>dipayan-ai-cli v2.4 (zsh)</div>
+            <div><i class="fa-solid fa-terminal"></i></div>
+          </div>
+          <div class="terminal-body" id="term-body">
+            <div class="term-line">
+              <span style="color: var(--gh-purple);">Dipayan AI Shell</span> [System Ready] — Type <span style="color: var(--gh-yellow);">help</span> for commands.
+            </div>
+            <div class="term-line">
+              Quick commands: <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('flash-attention')">flash-attention</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('outbox')">outbox</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('stats')">stats</span> | <span style="color: var(--gh-link); cursor: pointer;" onclick="runCommand('projects')">projects</span>
+            </div>
+          </div>
+          <div class="term-input-row">
+            <span class="term-prompt">dipayan@ai-node-01:~$</span>
+            <input type="text" class="term-input" id="term-input" placeholder="Type command here..." autofocus>
+          </div>
+        </div>
+
+        <!-- Pinned Repos Grid -->
+        <div class="section-title-wrap">
+          <span>Pinned AI & Systems Modules</span>
+        </div>
+
+        <div class="pinned-grid">
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-header">
+                <a href="../flash-attention/" class="repo-title">
+                  <i class="fa-regular fa-bookmark"></i> flash-attention
+                </a>
+                <span class="repo-badge">Public</span>
+              </div>
+              <p class="repo-desc">
+                Fast and Memory-Efficient Exact Attention with IO-Awareness. SRAM tiling visualizer & PyTorch scratch code.
+              </p>
+            </div>
+            <div class="repo-meta">
+              <span><span class="lang-dot lang-python"></span> Python / Triton</span>
+              <span><i class="fa-regular fa-star"></i> 1,420</span>
+              <span><i class="fa-solid fa-code-branch"></i> 284</span>
+            </div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-header">
+                <a href="../transactional-outbox-system/" class="repo-title">
+                  <i class="fa-regular fa-bookmark"></i> transactional-outbox-system
+                </a>
+                <span class="repo-badge">Public</span>
+              </div>
+              <p class="repo-desc">
+                Distributed transaction messaging engine solving dual-write problems with 2PC atomic guarantees.
+              </p>
+            </div>
+            <div class="repo-meta">
+              <span><span class="lang-dot lang-cpp"></span> C++ / Go</span>
+              <span><i class="fa-regular fa-star"></i> 980</span>
+              <span><i class="fa-solid fa-code-branch"></i> 142</span>
+            </div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-header">
+                <a href="../frugalgpt-router/" class="repo-title">
+                  <i class="fa-regular fa-bookmark"></i> frugalgpt-router
+                </a>
+                <span class="repo-badge">Public</span>
+              </div>
+              <p class="repo-desc">
+                Adaptive multi-LLM cascade router optimizing inference cost across GPT-4o, Claude 3.5 & Llama 3.
+              </p>
+            </div>
+            <div class="repo-meta">
+              <span><span class="lang-dot lang-ts"></span> TypeScript</span>
+              <span><i class="fa-regular fa-star"></i> 850</span>
+              <span><i class="fa-solid fa-code-branch"></i> 110</span>
+            </div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-header">
+                <a href="../modus-ai/" class="repo-title">
+                  <i class="fa-regular fa-bookmark"></i> modus-ai-infrastructure
+                </a>
+                <span class="repo-badge">Public</span>
+              </div>
+              <p class="repo-desc">
+                Enterprise AI infrastructure engine & scalable model deployment pipeline specification.
+              </p>
+            </div>
+            <div class="repo-meta">
+              <span><span class="lang-dot lang-rust"></span> Rust</span>
+              <span><i class="fa-regular fa-star"></i> 640</span>
+              <span><i class="fa-solid fa-code-branch"></i> 78</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 365-Day Heatmap -->
+        <div class="heatmap-card">
+          <div class="heatmap-header">
+            <div class="heatmap-title">1,842 contributions in 2026</div>
+            <div class="heatmap-filters">
+              <button class="filter-btn active">All</button>
+              <button class="filter-btn">AI Kernels</button>
+              <button class="filter-btn">Distributed Systems</button>
+            </div>
+          </div>
+
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+
+          <div class="heatmap-footer">
+            <span style="color: var(--gh-text-secondary);">365-day AI engineering activity stream</span>
+            <div class="legend">
+              <span>Less</span>
+              <div class="legend-box" style="background: var(--heatmap-l0)"></div>
+              <div class="legend-box" style="background: var(--heatmap-l1)"></div>
+              <div class="legend-box" style="background: var(--heatmap-l2)"></div>
+              <div class="legend-box" style="background: var(--heatmap-l3)"></div>
+              <div class="legend-box" style="background: var(--heatmap-l4)"></div>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- View: Repositories -->
+      <div id="view-repos" class="tab-view">
+        <div class="section-title-wrap" style="margin-bottom: 16px;">
+          <span>All 14 Repositories</span>
+        </div>
+        <div class="pinned-grid">
+          <div class="repo-card"><a href="../flash-attention/" class="repo-title">flash-attention</a><p class="repo-desc">Fast exact attention with SRAM tiling</p></div>
+          <div class="repo-card"><a href="../transactional-outbox-system/" class="repo-title">transactional-outbox-system</a><p class="repo-desc">Distributed 2PC transaction engine</p></div>
+          <div class="repo-card"><a href="../frugalgpt-router/" class="repo-title">frugalgpt-router</a><p class="repo-desc">Multi-LLM cascade cost optimizer</p></div>
+          <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">variance-decomposition</a><p class="repo-desc">Interactive ANOVA visualizer</p></div>
+          <div class="repo-card"><a href="../fde-simulator/" class="repo-title">fde-simulator</a><p class="repo-desc">Flight data telemetry simulator</p></div>
+          <div class="repo-card"><a href="../modus-ai/" class="repo-title">modus-ai</a><p class="repo-desc">AI infrastructure documentation</p></div>
+        </div>
+      </div>
+
+      <!-- View: Learning Labs -->
+      <div id="view-labs" class="tab-view">
+        <div class="section-title-wrap" style="margin-bottom: 16px;">
+          <span>Interactive Learning Labs</span>
+        </div>
+        <div class="pinned-grid">
+          <div class="repo-card"><a href="../flash-attention/" class="repo-title">⚡ FlashAttention Module</a><p class="repo-desc">Deep-dive on online softmax & IO memory wall</p></div>
+          <div class="repo-card"><a href="../variance-decomposition/" class="repo-title">📊 Variance Decomposition</a><p class="repo-desc">Sum-of-squares ANOVA visualizer</p></div>
+          <div class="repo-card"><a href="../repeated-measures-anova/" class="repo-title">📈 Repeated Measures ANOVA</a><p class="repo-desc">Mixed effects statistical engine</p></div>
+        </div>
+      </div>
+
+      <!-- View: Activity Stream -->
+      <div id="view-activity" class="tab-view">
+        <div class="section-title-wrap" style="margin-bottom: 16px;">
+          <span>Commit Activity Feed</span>
+        </div>
+        <div class="terminal-card" style="padding: 16px;">
+          <div class="term-line"><code>feat(flash-attn):</code> optimized SRAM online softmax block size $B_r=128$ (2 hours ago)</div>
+          <div class="term-line"><code>fix(outbox):</code> resolved CDC log poller idempotency key race condition (Yesterday)</div>
+          <div class="term-line"><code>release:</code> published v2.4.0 FlashAttention Learning Lab module (3 days ago)</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Generate Heatmap Grid
+    const heatmapGrid = document.getElementById('heatmap-grid');
+    for (let w = 0; w < 52; w++) {
+      const col = document.createElement('div');
+      col.className = 'heatmap-col';
+      for (let d = 0; d < 7; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        const rand = Math.random();
+        let level = 0;
+        if (rand > 0.4) level = 1;
+        if (rand > 0.65) level = 2;
+        if (rand > 0.85) level = 3;
+        if (rand > 0.95) level = 4;
+        cell.setAttribute('data-level', level);
+        cell.title = `Week ${w+1}, Day ${d+1}: ${level * 3 + Math.floor(Math.random()*4)} commits`;
+        col.appendChild(cell);
+      }
+      heatmapGrid.appendChild(col);
+    }
+
+    // Terminal Commands
+    const termInput = document.getElementById('term-input');
+    const termBody = document.getElementById('term-body');
+
+    const commands = {
+      'help': `Available Commands:<br>
+  - <span style="color: var(--gh-yellow)">bio</span>            : Print developer summary & background<br>
+  - <span style="color: var(--gh-yellow)">skills</span>         : Display core technical capabilities<br>
+  - <span style="color: var(--gh-yellow)">projects</span>       : List top AI & Systems repositories<br>
+  - <span style="color: var(--gh-yellow)">stats</span>          : Print kernel benchmark metrics<br>
+  - <span style="color: var(--gh-yellow)">flash-attention</span>: Open FlashAttention Learning Lab<br>
+  - <span style="color: var(--gh-yellow)">outbox</span>         : Open Transactional Outbox system<br>
+  - <span style="color: var(--gh-yellow)">contact</span>        : Print email & contact links<br>
+  - <span style="color: var(--gh-yellow)">clear</span>          : Clear terminal screen`,
+      
+      'bio': `👨‍💻 <b>Dipayan Dey</b> — AI Systems & Infrastructure Engineer<br>
+  Specializing in scaling deep learning infrastructure, custom CUDA/Triton kernels, and high-performance distributed messaging engines.`,
+
+      'skills': `⚡ <b>Core Technical Stack:</b><br>
+  - <b>Languages:</b> C++, Python, CUDA, Rust, TypeScript, Go<br>
+  - <b>AI Infrastructure:</b> FlashAttention, Triton, vLLM, TensorRT-LLM, PyTorch SDPA<br>
+  - <b>Distributed Systems:</b> 2PC, CDC, Transactional Outbox, Kafka, Raft Consensus`,
+
+      'projects': `🚀 <b>Featured Projects:</b><br>
+  1. <a href="../flash-attention/">FlashAttention Learning Lab</a> (Exact tiled attention)<br>
+  2. <a href="../transactional-outbox-system/">Transactional Outbox Engine</a> (Distributed 2PC)<br>
+  3. <a href="../frugalgpt-router/">FrugalGPT Router</a> (Multi-LLM cascade router)`,
+
+      'stats': `📊 <b>Benchmark Metrics:</b><br>
+  - FlashAttention HBM IO Savings: <b>20x reduction</b><br>
+  - Sequence Scaling: <b>N = 128,000 tokens</b> on single A100 GPU<br>
+  - Outbox Throughput: <b>85,000 events/sec</b>`,
+
+      'flash-attention': `Redirecting to FlashAttention Learning Lab...`,
+      'outbox': `Redirecting to Transactional Outbox System...`,
+      'contact': `📧 Email: dipayandey1244@gmail.com<br>🔗 Portfolio: <a href="../">dipayandey1244.github.io</a>`,
+    };
+
+    function runCommand(cmdText) {
+      const cleanCmd = cmdText.trim().toLowerCase();
+      const line = document.createElement('div');
+      line.className = 'term-line';
+      line.innerHTML = `<span class="term-prompt">dipayan@ai-node-01:~$</span> ${cmdText}`;
+      termBody.appendChild(line);
+
+      if (cleanCmd === 'clear') {
+        termBody.innerHTML = '';
+      } else if (cleanCmd === 'flash-attention') {
+        window.location.href = '../flash-attention/';
+      } else if (cleanCmd === 'outbox') {
+        window.location.href = '../transactional-outbox-system/';
+      } else if (commands[cleanCmd]) {
+        const out = document.createElement('div');
+        out.className = 'term-line';
+        out.style.color = '#c9d1d9';
+        out.innerHTML = commands[cleanCmd];
+        termBody.appendChild(out);
+      } else if (cleanCmd !== '') {
+        const err = document.createElement('div');
+        err.className = 'term-line';
+        err.style.color = 'var(--gh-red)';
+        err.innerHTML = `zsh: command not found: ${cmdText}. Type 'help' for available commands.`;
+        termBody.appendChild(err);
+      }
+      termBody.scrollTop = termBody.scrollHeight;
+    }
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        runCommand(termInput.value);
+        termInput.value = '';
+      }
+    });
+
+    function selectTab(tabId) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+
+      document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+      document.getElementById(`view-${tabId}`).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

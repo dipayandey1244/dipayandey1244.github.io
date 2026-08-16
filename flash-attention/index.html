@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashAttention Learning Lab | Antigravity AI Portfolio</title>
+  
+  <!-- Typography & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- MathJax for LaTeX Rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #0a0d14;
+      --bg-card: #121824;
+      --bg-card-hover: #182030;
+      --bg-sidebar: #0e131f;
+      --bg-code: #080b11;
+      
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.3);
+      
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-purple: #c084fc;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #f43f5e;
+      
+      --gradient-primary: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+      --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+      --gradient-glow: radial-gradient(circle at 50% -20%, rgba(56, 189, 248, 0.15), transparent 70%);
+
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Layout */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #000;
+      font-family: var(--font-heading);
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover, .nav-item a.active {
+      color: var(--text-primary);
+      background-color: rgba(56, 189, 248, 0.1);
+    }
+
+    .nav-item a.active {
+      border-left: 3px solid var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .badge-diff {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-beginner { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); }
+    .badge-intermediate { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+    .badge-advanced { background: rgba(129, 140, 248, 0.15); color: var(--accent-indigo); }
+    .badge-prod { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 3rem 4rem;
+      max-width: 1300px;
+      background: var(--gradient-glow);
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    .audience-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .audience-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .audience-pill strong { color: var(--text-primary); }
+
+    /* Module Section Styles */
+    .module-section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    p strong { color: var(--text-primary); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Interactive Simulator Component */
+    .simulator-container {
+      background: #090d16;
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .sim-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #000;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #7dd3fc;
+      color: #000;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .memory-tier {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tier-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tier-hbm { color: var(--accent-rose); }
+    .tier-sram { color: var(--accent-emerald); }
+
+    .tier-stats {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sim-matrix-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .matrix-tile {
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-code);
+      text-align: center;
+      flex: 1 1 calc(50% - 0.5rem);
+      transition: all 0.3s ease;
+    }
+
+    .matrix-tile.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+      color: var(--text-primary);
+    }
+
+    .matrix-tile.computed {
+      border-color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--accent-emerald);
+    }
+
+    .sim-step-desc {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #c7d2fe;
+    }
+
+    /* Calculator Widget */
+    .calc-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .control-group label span {
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .result-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .result-box.highlight {
+      border-color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.05);
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .result-val {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+    .val-danger { color: var(--accent-rose); }
+    .val-success { color: var(--accent-emerald); }
+
+    /* Code Blocks */
+    .code-container {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1.25rem 0;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    pre {
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .kw { color: #f472b6; }
+    .fn { color: #60a5fa; }
+    .str { color: #34d399; }
+    .num { color: #fbbf24; }
+    .cm { color: #64748b; font-style: italic; }
+
+    /* Accordion / Expandable */
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .details-content {
+      padding: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Quiz Widget */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-opt {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    /* Key Insights Box */
+    .callout {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.05);
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+    .callout-warning {
+      border-left-color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.05);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    /* Math Formulas Display */
+    .math-block {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        display: none;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 2rem 1.5rem;
+      }
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand-header">
+      <div class="brand-logo">FA</div>
+      <div>
+        <div class="brand-title">Learning Lab</div>
+        <div style="font-size: 0.7rem; color: var(--text-muted);">Antigravity Portfolio</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Foundations</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#sec-1" class="active"><span>1. One-Minute Intuition</span> <span class="badge-diff badge-beginner">Beg</span></a></li>
+        <li class="nav-item"><a href="#sec-2"><span>2. Why Problem Exists</span> <span class="badge-diff badge-beginner">Beg</span></a></li>
+        <li class="nav-item"><a href="#sec-3"><span>3. Historical Context</span> <span class="badge-diff badge-beginner">Beg</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Core Mechanics</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#sec-4"><span>4. First-Principles</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+        <li class="nav-item"><a href="#sec-5"><span>5. Math Formulation</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+        <li class="nav-item"><a href="#sec-6"><span>6. Visual Mental Model</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+        <li class="nav-item"><a href="#sec-7"><span>7. Scratch Code</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Engineering & GPU</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#sec-8"><span>8. Production Kernel</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+        <li class="nav-item"><a href="#sec-9"><span>9. Design Tradeoffs</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+        <li class="nav-item"><a href="#sec-10"><span>10. Failure & Edge Cases</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+        <li class="nav-item"><a href="#sec-11"><span>11. Benchmarking</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">System & Industry</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#sec-12"><span>12. Real-World Frameworks</span> <span class="badge-diff badge-prod">Prod</span></a></li>
+        <li class="nav-item"><a href="#sec-13"><span>13. Business Impact</span> <span class="badge-diff badge-prod">Prod</span></a></li>
+        <li class="nav-item"><a href="#sec-14"><span>14. Hyperscale Systems</span> <span class="badge-diff badge-prod">Prod</span></a></li>
+        <li class="nav-item"><a href="#sec-15"><span>15. Misconceptions</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Mastery & Synthesis</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#sec-16"><span>16. Interview Prep</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+        <li class="nav-item"><a href="#sec-17"><span>17. Whiteboard Script</span> <span class="badge-diff badge-advanced">Adv</span></a></li>
+        <li class="nav-item"><a href="#sec-18"><span>18. Systems Connections</span> <span class="badge-diff badge-intermediate">Int</span></a></li>
+        <li class="nav-item"><a href="#sec-19"><span>19. Papers & References</span> <span class="badge-diff badge-beginner">Beg</span></a></li>
+        <li class="nav-item"><a href="#sec-20"><span>20. Final Checklist</span> <span class="badge-diff badge-prod">Prod</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Hero Banner -->
+    <header class="hero">
+      <div class="hero-tag">⚡ Deep Technical Breakdown</div>
+      <h1>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</h1>
+      <p class="hero-subtitle">
+        An interactive, first-principles exploration of GPU memory hierarchy, online softmax tiling, kernel fusion, and activation recomputation powering modern LLM inference & training.
+      </p>
+
+      <div class="audience-pills">
+        <div class="audience-pill">🎯 <strong>Target Audiences:</strong></div>
+        <div class="audience-pill">👔 Product Leaders</div>
+        <div class="audience-pill">🤖 ML Engineers</div>
+        <div class="audience-pill">🏛️ Systems Architects</div>
+        <div class="audience-pill">💻 Interview Candidates</div>
+      </div>
+    </header>
+
+    <!-- Section 1: One-Minute Intuition -->
+    <section id="sec-1" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">01</span>
+          <h2 class="section-title">One-Minute Intuition</h2>
+        </div>
+        <span class="badge-diff badge-beginner">Beginner</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💡 The Chef & Pantry Analogy</div>
+        <p>
+          Imagine you are a chef preparing a 1,000-ingredient recipe. Your <strong>kitchen counter (SRAM / L1 cache)</strong> is hyper-fast, but small. The <strong>basement pantry (HBM / High Bandwidth Memory)</strong> has infinite space, but takes 2 minutes to walk to every time you fetch a jar.
+        </p>
+        <p>
+          <strong>Standard Attention</strong> cooks by fetching every ingredient one by one, walking to the pantry $N^2$ times to store intermediate mixing bowls (the $N \times N$ attention matrix $S$ and softmax matrix $P$), then walking back to read them. The chef spends 95% of their time walking back and forth, not cooking!
+        </p>
+        <p>
+          <strong>FlashAttention</strong> changes the workflow: it loads small batches of ingredients onto the counter once, does all the intermediate math incrementally using a clever mathematical trick (<strong>Online Softmax</strong>), updates the final dish in place, and never writes intermediate mixing bowls to the basement pantry.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Core Insight</div>
+        FlashAttention does <em>not</em> compute fewer operations or approximate the result. It computes the <strong>exact same math</strong> as standard attention, but restructures memory access to eliminate slow GPU HBM read/write bottlenecks.
+      </div>
+    </section>
+
+    <!-- Section 2: Why This Problem Exists -->
+    <section id="sec-2" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Why This Problem Exists</h2>
+        </div>
+        <span class="badge-diff badge-beginner">Beginner</span>
+      </div>
+
+      <div class="card">
+        <p>
+          In modern GPUs (like NVIDIA A100 or H100), compute units (Tensor Cores) operate at blistering speeds (up to 312 TFLOPs FP16 on A100). However, feeding data to those units from High Bandwidth Memory (HBM) is vastly slower (~2.0 TB/s).
+        </p>
+        
+        <div class="math-block">
+          $$\text{Operational Intensity} = \frac{\text{FLOPs}}{\text{Bytes Transferred}}$$
+        </div>
+
+        <p>
+          Standard Attention requires $O(N^2)$ memory storage for sequence length $N$. For $N = 64,000$ tokens, storing the attention score matrix $S = Q K^T$ and probability matrix $P = \text{softmax}(S)$ in 16-bit precision per head takes:
+        </p>
+        
+        <div class="math-block">
+          $$64,000 \times 64,000 \times 2 \text{ bytes} \approx 8.19 \text{ GB per head!}$$
+        </div>
+
+        <p>
+          With 32 heads across 80 layers, training or serving long contexts crashes with <strong>CUDA Out Of Memory (OOM)</strong> or slows down by 10-20x due to memory bandwidth saturation (being <em>memory-bound</em> rather than <em>compute-bound</em>).
+        </p>
+      </div>
+
+      <!-- Interactive Calculator -->
+      <div class="calc-container">
+        <div class="card-title">🧮 Interactive Memory & HBM Traffic Calculator</div>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Adjust sequence length and model parameters to calculate HBM footprint for standard attention vs FlashAttention.
+        </p>
+
+        <div class="calc-controls">
+          <div class="control-group">
+            <label>Sequence Length ($N$): <span id="lbl-n">8,192</span></label>
+            <input type="range" id="slider-n" min="1024" max="65536" step="1024" value="8192">
+          </div>
+          <div class="control-group">
+            <label>Head Dim ($d$): <span id="lbl-d">128</span></label>
+            <input type="range" id="slider-d" min="64" max="256" step="64" value="128">
+          </div>
+          <div class="control-group">
+            <label>Num Heads ($H$): <span id="lbl-h">32</span></label>
+            <input type="range" id="slider-h" min="8" max="64" step="8" value="32">
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="result-box">
+            <div class="result-label">Standard Attention HBM Memory</div>
+            <div class="result-val val-danger" id="res-std-mem">4.29 GB</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">Stores $N \times N$ matrix $S$ & $P$</div>
+          </div>
+          <div class="result-box highlight">
+            <div class="result-label">FlashAttention HBM Memory</div>
+            <div class="result-val val-success" id="res-flash-mem">0.06 GB</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">Only stores $O(N \cdot d)$ output & stats</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Historical/Contextual Motivation -->
+    <section id="sec-3" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Historical & Contextual Motivation</h2>
+        </div>
+        <span class="badge-diff badge-beginner">Beginner</span>
+      </div>
+
+      <div class="card">
+        <p>
+          Before FlashAttention (Dao et al., NeurIPS 2022), researcher attempts to fix the $O(N^2)$ bottleneck fell into two categories:
+        </p>
+        <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary);">
+          <li><strong>Approximate / Sparse Attention:</strong> (Reformer, Linformer, Performer, Longformer) reduced FLOP complexity to $O(N \log N)$ or $O(N)$ by dropping attention connections or using random projections. <em>Problem:</em> Loss of exact accuracy, poor empirical quality on downstream tasks, and complex irregular memory patterns.</li>
+          <li><strong>Memory-Efficient Attention:</strong> (Rabe & Staats, 2021) introduced online softmax for attention, but didn't optimize for GPU SRAM block tiling or fast backward pass recomputation.</li>
+        </ul>
+        <p>
+          Tri Dao and collaborators realized that <strong>FLOP count was not the true enemy—HBM IO was!</strong> FlashAttention retained exact math while running up to 2-4x faster than standard PyTorch attention and reducing memory by 10x-20x.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: First-Principles Explanation -->
+    <section id="sec-4" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">04</span>
+          <h2 class="section-title">First-Principles Explanation</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏛️ GPU Memory Hierarchy</div>
+        <p>Modern NVIDIA GPUs have a strict memory hierarchy:</p>
+        <div class="math-block" style="text-align: left; font-family: var(--font-mono); font-size: 0.85rem;">
+          [SRAM / Registers]  --> Capacity: ~100-200 KB per SM (~20 MB total)  | Bandwidth: ~19 TB/s<br>
+          [L2 Cache]         --> Capacity: ~40-50 MB                    | Bandwidth: ~5 TB/s<br>
+          [HBM (VRAM)]       --> Capacity: 40 GB - 80 GB                | Bandwidth: ~1.5 - 3.0 TB/s
+        </div>
+        
+        <p>
+          Standard Attention executes as <strong>multiple separate PyTorch CUDA kernels</strong>:
+        </p>
+        <ol style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li>Kernel 1: $S = Q K^T$ $\to$ writes $S$ ($N \times N$) to HBM.</li>
+          <li>Kernel 2: $P = \text{softmax}(S)$ $\to$ reads $S$ from HBM, writes $P$ ($N \times N$) to HBM.</li>
+          <li>Kernel 3: $O = P V$ $\to$ reads $P$ and $V$ from HBM, writes $O$ ($N \times d$) to HBM.</li>
+        </ol>
+
+        <p>
+          <strong>Kernel Fusion & Tiling:</strong> FlashAttention combines all three steps into a <em>single fused CUDA kernel</em>. It loads tiles of $Q, K, V$ into fast SRAM, computes softmax incrementally, and writes only the final answer $O$ back to HBM!
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 5: Mathematical Formulation -->
+    <section id="sec-5" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Mathematical Formulation & Online Softmax Proof</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1. Standard Softmax Challenge</div>
+        <p>Standard Softmax over a vector $x \in \mathbb{R}^N$ requires knowing the global maximum $m = \max_i x_i$ for numerical stability:</p>
+        <div class="math-block">
+          $$m = \max_{1 \le i \le N} x_i, \quad l = \sum_{i=1}^N e^{x_i - m}, \quad \text{softmax}(x)_i = \frac{e^{x_i - m}}{l}$$
+        </div>
+        <p>This requires 2 full passes over vector $x$: Pass 1 to find $m$ and $l$, Pass 2 to divide.</p>
+
+        <div class="card-title" style="margin-top: 1.5rem;">2. Online Softmax (Milakov & Gimelshein, 2018)</div>
+        <p>Suppose vector $x$ is split into two blocks $x^{(1)}$ and $x^{(2)}$. Let local statistics for block 1 be:</p>
+        <div class="math-block">
+          $$m^{(1)} = \max_i x_i^{(1)}, \quad l^{(1)} = \sum_i e^{x_i^{(1)} - m^{(1)}}$$
+        </div>
+
+        <p>When block 2 arrives ($m^{(2)}, l^{(2)}$), we compute the combined maximum $m^{\text{new}}$ and update the scaling factor:</p>
+        <div class="math-block">
+          $$m^{\text{new}} = \max(m^{(1)}, m^{(2)})$$
+          $$l^{\text{new}} = e^{m^{(1)} - m^{\text{new}}} \cdot l^{(1)} + e^{m^{(2)} - m^{\text{new}}} \cdot l^{(2)}$$
+        </div>
+
+        <div class="card-title" style="margin-top: 1.5rem;">3. Online Attention Output Update</div>
+        <p>If $O^{(1)}$ is the partial output vector computed from block 1, when block 2 arrives, the updated output vector $O^{\text{new}}$ is:</p>
+        <div class="math-block">
+          $$O^{\text{new}} = \frac{e^{m^{(1)} - m^{\text{new}}} \cdot l^{(1)}}{l^{\text{new}}} O^{(1)} + \frac{e^{m^{(2)} - m^{\text{new}}}}{l^{\text{new}}} P^{(2)} V^{(2)}$$
+        </div>
+        <p>This exact identity allows accumulating attention outputs tile-by-tile in SRAM without ever storing the full $N \times N$ attention matrix!</p>
+      </div>
+    </section>
+
+    <!-- Section 6: Visual Mental Model & Interactive Simulator -->
+    <section id="sec-6" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Visual Mental Model & Interactive SRAM Simulator</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <!-- Simulator Widget -->
+      <div class="simulator-container">
+        <div class="sim-header">
+          <div class="sim-title">🔄 SRAM Block Tiling & Online Softmax Execution Visualizer</div>
+          <div class="sim-controls">
+            <button class="btn" id="btn-sim-reset">⏮️ Reset</button>
+            <button class="btn btn-primary" id="btn-sim-step">▶️ Next Step</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="memory-tier">
+            <div class="tier-header">
+              <span class="tier-name tier-hbm">💾 HBM (VRAM)</span>
+              <span class="tier-stats" id="sim-hbm-io">Reads: 0 | Writes: 0</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">Contains $Q, K, V$ and final output $O$. No $N \times N$ matrices stored!</p>
+            <div class="sim-matrix-grid">
+              <div class="matrix-tile" id="tile-q">Matrix Q ($N \times d$)</div>
+              <div class="matrix-tile" id="tile-k">Matrix K ($N \times d$)</div>
+              <div class="matrix-tile" id="tile-v">Matrix V ($N \times d$)</div>
+              <div class="matrix-tile" id="tile-o">Output O ($N \times d$)</div>
+            </div>
+          </div>
+
+          <div class="memory-tier">
+            <div class="tier-header">
+              <span class="tier-name tier-sram">⚡ Fast SRAM / Cache</span>
+              <span class="tier-stats">Tile Size: $B_r \times B_c$</span>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">On-chip streaming buffer storing currently active tiles.</p>
+            <div class="sim-matrix-grid">
+              <div class="matrix-tile" id="sram-qi">Tile $Q_i$</div>
+              <div class="matrix-tile" id="sram-kj">Tile $K_j$</div>
+              <div class="matrix-tile" id="sram-sij">Scores $S_{ij} = Q_i K_j^T$</div>
+              <div class="matrix-tile" id="sram-stats">Stats ($m_i, l_i$)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-step-desc" id="sim-desc">
+          Click <strong>"Next Step"</strong> to begin step-by-step SRAM tile loading and online softmax accumulation.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Minimal Scratch Implementation -->
+    <section id="sec-7" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">07</span>
+          <h2 class="section-title">Minimal Scratch Implementation (PyTorch)</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <div class="card">
+        <p>Here is a clean Python implementation of <strong>FlashAttention-style Tiled Online Softmax</strong> written from scratch in PyTorch without calling high-level attention APIs:</p>
+
+        <div class="code-container">
+          <div class="code-header">
+            <span>flash_attention_scratch.py</span>
+            <span>PyTorch</span>
+          </div>
+          <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> math
+
+<span class="kw">def</span> <span class="fn">flash_attention_scratch</span>(Q, K, V, block_size=<span class="num">64</span>):
+    <span class="cm"># Q, K, V shapes: (N, d)</span>
+    N, d = Q.shape
+    scale = <span class="num">1.0</span> / math.sqrt(d)
+    
+    <span class="cm"># Output and stats tensors initialized in simulated HBM</span>
+    O = torch.zeros_like(Q)
+    l = torch.zeros(N, <span class="num">1</span>)
+    m = torch.full((N, <span class="num">1</span>), -<span class="kw">float</span>(<span class="str">'inf'</span>))
+    
+    <span class="cm"># Tile loop structure (outer K,V tiles; inner Q tiles)</span>
+    Tr = math.ceil(N / block_size)
+    Tc = math.ceil(N / block_size)
+    
+    <span class="kw">for</span> j <span class="kw">in</span> range(Tc):
+        K_j = K[j*block_size : (j+<span class="num">1</span>)*block_size]  <span class="cm"># Load K tile to SRAM</span>
+        V_j = V[j*block_size : (j+<span class="num">1</span>)*block_size]  <span class="cm"># Load V tile to SRAM</span>
+        
+        <span class="kw">for</span> i <span class="kw">in</span> range(Tr):
+            Q_i = Q[i*block_size : (i+<span class="num">1</span>)*block_size]  <span class="cm"># Load Q tile</span>
+            O_i = O[i*block_size : (i+<span class="num">1</span>)*block_size]
+            l_i = l[i*block_size : (i+<span class="num">1</span>)*block_size]
+            m_i = m[i*block_size : (i+<span class="num">1</span>)*block_size]
+            
+            <span class="cm"># Compute tile dot product scores S_ij = Q_i @ K_j^T</span>
+            S_ij = (Q_i @ K_j.T) * scale
+            
+            <span class="cm"># Compute tile max and unnormalized exponentials</span>
+            m_ij, _ = torch.max(S_ij, dim=-<span class="num">1</span>, keepdim=<span class="kw">True</span>)
+            P_ij = torch.exp(S_ij - m_ij)
+            l_ij = torch.sum(P_ij, dim=-<span class="num">1</span>, keepdim=<span class="kw">True</span>)
+            
+            <span class="cm"># Online Softmax updates</span>
+            m_new = torch.maximum(m_i, m_ij)
+            alpha = torch.exp(m_i - m_new)
+            beta = torch.exp(m_ij - m_new)
+            
+            l_new = alpha * l_i + beta * l_ij
+            
+            <span class="cm"># Update output tile in SRAM</span>
+            O_i_new = (alpha * l_i * O_i + beta * (P_ij @ V_j)) / l_new
+            
+            <span class="cm"># Write updated tile and stats back to HBM</span>
+            O[i*block_size : (i+<span class="num">1</span>)*block_size] = O_i_new
+            l[i*block_size : (i+<span class="num">1</span>)*block_size] = l_new
+            m[i*block_size : (i+<span class="num">1</span>)*block_size] = m_new
+            
+    <span class="kw">return</span> O</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Production Implementation (Triton / CUDA) -->
+    <section id="sec-8" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">08</span>
+          <h2 class="section-title">Production Implementation Details</h2>
+        </div>
+        <span class="badge-diff badge-prod">Production</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚙️ Triton GPU Kernel & Hardware Execution</div>
+        <p>In production implementations (such as <code>flash_attn_func</code> or OpenAI Triton kernels):</p>
+        <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary);">
+          <li><strong>Warp Level Parallelism:</strong> Work is partitioned across GPU Warps (32 threads). Tensor Cores execute matrix multiplications ($Q_i K_j^T$) using hardware-accelerated <code>mma.sync</code> instructions.</li>
+          <li><strong>Backward Pass Activation Recomputation:</strong> FlashAttention does <em>not</em> save $S$ or $P$ during the forward pass. During backward propagation, it recomputes $S_{ij}$ and $P_{ij}$ block-by-block in SRAM using saved $Q, K, V$ and row statistics $(m_i, l_i)$.</li>
+          <li><strong>FlashAttention-2 Improvements:</strong> Swapped outer and inner loops (outer loop over $Q$, inner loop over $K, V$) to keep $Q_i$ and output accumulator $O_i$ in registers, avoiding SRAM write-backs until the final block!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 9: Engineering Tradeoffs -->
+    <section id="sec-9" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">09</span>
+          <h2 class="section-title">Important Engineering Tradeoffs</h2>
+        </div>
+        <span class="badge-diff badge-advanced">Advanced</span>
+      </div>
+
+      <div class="card">
+        <table style="width: 100%; border-collapse: collapse; color: var(--text-secondary); font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-color); text-align: left; color: var(--text-primary);">
+              <th style="padding: 0.75rem;">Dimension / Tradeoff</th>
+              <th style="padding: 0.75rem;">Standard Attention</th>
+              <th style="padding: 0.75rem;">FlashAttention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 600;">HBM Memory Complexity</td>
+              <td style="padding: 0.75rem; color: var(--accent-rose);">$O(N^2)$</td>
+              <td style="padding: 0.75rem; color: var(--accent-emerald);">$O(N)$</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 600;">Forward FLOPs</td>
+              <td style="padding: 0.75rem;">$4 N^2 d$</td>
+              <td style="padding: 0.75rem;">$4 N^2 d$ (Identical!)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-color);">
+              <td style="padding: 0.75rem; font-weight: 600;">Backward Pass FLOPs</td>
+              <td style="padding: 0.75rem;">$6 N^2 d$</td>
+              <td style="padding: 0.75rem;">$6 N^2 d + \text{recomputation FLOPs}$ (~15% extra FLOPs)</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.75rem; font-weight: 600;">Wall-clock Training Time</td>
+              <td style="padding: 0.75rem; color: var(--accent-rose);">Slow (Memory Bound)</td>
+              <td style="padding: 0.75rem; color: var(--accent-emerald);">2x - 4x Faster (Compute Bound)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 10: Failure Modes & Edge Cases -->
+    <section id="sec-10" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">10</span>
+          <h2 class="section-title">Failure Modes and Edge Cases</h2>
+        </div>
+        <span class="badge-diff badge-advanced">Advanced</span>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>⚠️ 1. Large Head Dimension Constraints ($d > 256$)</summary>
+          <div class="details-content">
+            SRAM tile size is constrained by $B_r \times d$. When $d > 256$, tile sizes $B_r, B_c$ must shrink drastically to fit inside 192KB SRAM per SM, causing kernel efficiency to drop. FlashAttention is optimal for head dimensions $d \le 256$.
+          </div>
+        </details>
+
+        <details>
+          <summary>⚠️ 2. Non-Power-of-2 Sequences & Tile Alignment</summary>
+          <div class="details-content">
+            If sequence length $N$ is not divisible by tile size $B_r$ (e.g. $B_r = 128$), boundary tiles require explicit padding or masking logic to avoid accessing out-of-bounds memory.
+          </div>
+        </details>
+
+        <details>
+          <summary>⚠️ 3. Numerical Underflow without Online Max Subtraction</summary>
+          <div class="details-content">
+            If $m_i$ is omitted or updated incorrectly in floating point arithmetic (FP16), computing $e^{S_{ij}}$ directly will overflow to <code>+inf</code> or underflow to <code>0.0</code>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 11: Experiments You Can Run -->
+    <section id="sec-11" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">11</span>
+          <h2 class="section-title">Experiments You Can Run Myself</h2>
+        </div>
+        <span class="badge-diff badge-advanced">Advanced</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🧪 Benchmark Memory & Execution Time in PyTorch</div>
+        <p>Run this PyTorch test on a GPU to observe the memory jump at $N = 16,384$:</p>
+
+        <div class="code-container">
+          <div class="code-header">
+            <span>benchmark_flash.py</span>
+            <span>PyTorch Benchmark</span>
+          </div>
+          <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> time
+
+<span class="kw">def</span> <span class="fn">profile_attention</span>(seq_len, use_flash=<span class="kw">True</span>):
+    device = <span class="str">"cuda"</span>
+    q = torch.randn(<span class="num">1</span>, <span class="num">32</span>, seq_len, <span class="num">128</span>, dtype=torch.bfloat16, device=device)
+    k = torch.randn(<span class="num">1</span>, <span class="num">32</span>, seq_len, <span class="num">128</span>, dtype=torch.bfloat16, device=device)
+    v = torch.randn(<span class="num">1</span>, <span class="num">32</span>, seq_len, <span class="num">128</span>, dtype=torch.bfloat16, device=device)
+    
+    torch.cuda.reset_peak_memory_stats()
+    start = time.time()
+    
+    <span class="kw">with</span> torch.nn.attention.sdpa_kernel(
+        torch.nn.attention.SDPBackend.FLASH_ATTENTION <span class="kw">if</span> use_flash 
+        <span class="kw">else</span> torch.nn.attention.SDPBackend.MATH
+    ):
+        out = torch.nn.functional.scaled_dot_product_attention(q, k, v)
+        
+    torch.cuda.synchronize()
+    elapsed = (time.time() - start) * <span class="num">1000</span>
+    peak_mem = torch.cuda.max_memory_allocated() / (<span class="num">1024</span> ** <span class="num">2</span>)
+    <span class="kw">print</span>(f<span class="str">"N={seq_len} | Flash={use_flash} | Time: {elapsed:.2f}ms | Peak Mem: {peak_mem:.2f}MB"</span>)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: Real-World Examples -->
+    <section id="sec-12" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">12</span>
+          <h2 class="section-title">Real-World Examples & Frameworks</h2>
+        </div>
+        <span class="badge-diff badge-prod">Production</span>
+      </div>
+
+      <div class="card">
+        <p>FlashAttention is natively integrated into every major AI stack:</p>
+        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li><strong>PyTorch 2.0+:</strong> Exposed via <code>torch.nn.functional.scaled_dot_product_attention</code> (SDPA).</li>
+          <li><strong>vLLM & TensorRT-LLM:</strong> Uses FlashAttention and PagedAttention for high-throughput serving.</li>
+          <li><strong>HuggingFace Transformers:</strong> Set <code>attn_implementation="flash_attention_2"</code> on model loading.</li>
+          <li><strong>Megatron-LM & DeepSpeed:</strong> Standard engine for multi-GPU long context pre-training.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 13: Product/Business Implications -->
+    <section id="sec-13" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">13</span>
+          <h2 class="section-title">Product & Business Implications</h2>
+        </div>
+        <span class="badge-diff badge-prod">Production</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💼 Explaining to a Brilliant Product Manager</div>
+        <p>
+          "FlashAttention is the core engineering breakthrough that unlocked 128,000+ token context windows in models like Llama 3, Claude 3, and GPT-4. Without it, processing an entire book or codebase in a single prompt would require a multi-million-dollar cluster just to store memory for attention scores."
+        </p>
+        <div class="callout">
+          <strong>Key Impact Metrics:</strong>
+          <ul style="margin-left: 1.25rem; margin-top: 0.5rem;">
+            <li><strong>3x-5x Reduction in Inference Cost per Token:</strong> Allows serving more concurrent users on fewer H100 GPUs.</li>
+            <li><strong>Long Context Enabled:</strong> Context windows expanded from 2k/4k tokens (2021) to 128k/1M tokens (2024).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 14: How Hyperscalers Use It -->
+    <section id="sec-14" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">14</span>
+          <h2 class="section-title">How Google / Meta / OpenAI-Style Systems Use It</h2>
+        </div>
+        <span class="badge-diff badge-prod">Production</span>
+      </div>
+
+      <div class="card">
+        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li><strong>RingAttention (UC Berkeley / Meta):</strong> Combines FlashAttention tiling with ring-based P2P communication across GPUs, extending sequence lengths to millions of tokens.</li>
+          <li><strong>FlashDecoding (Dao et al., 2023):</strong> Accelerates LLM generation (decoding phase where $Q$ sequence length is 1) by parallelizing the $K, V$ dimension across GPU SMs and reducing online softmax stats across split blocks.</li>
+          <li><strong>Chunked Prefill:</strong> Breaks giant prompt prefill requests into manageable chunks executed alongside decoding tokens.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 15: Common Misconceptions -->
+    <section id="sec-15" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">15</span>
+          <h2 class="section-title">Common Misconceptions</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <div class="card">
+        <details style="margin-bottom: 0.75rem;">
+          <summary>❌ Misconception 1: "FlashAttention is an approximation or lossy method."</summary>
+          <div class="details-content">
+            <strong>Fact:</strong> FlashAttention is 100% exact. It produces the exact same numerical result (within floating point precision) as standard mathematical attention.
+          </div>
+        </details>
+
+        <details style="margin-bottom: 0.75rem;">
+          <summary>❌ Misconception 2: "FlashAttention reduces FLOP count."</summary>
+          <div class="details-content">
+            <strong>Fact:</strong> In the forward pass, FLOP count is identical ($4N^2d$). In the backward pass, FLOP count is slightly <em>higher</em> due to activation recomputation. It runs faster because it removes GPU memory bottlenecks!
+          </div>
+        </details>
+
+        <details>
+          <summary>❌ Misconception 3: "FlashAttention requires changing model weights."</summary>
+          <div class="details-content">
+            <strong>Fact:</strong> It is a drop-in kernel replacement. Model weights and architecture remain completely unchanged.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 16: Interview Questions (Easy -> Very Hard) -->
+    <section id="sec-16" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">16</span>
+          <h2 class="section-title">Interview Questions (Easy → Very Hard)</h2>
+        </div>
+        <span class="badge-diff badge-advanced">Advanced</span>
+      </div>
+
+      <div class="card">
+        <div class="quiz-card">
+          <div class="quiz-q">❓ Q1 (Intermediate): Why does standard attention require $O(N^2)$ memory while FlashAttention requires $O(N)$ memory?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="checkAnswer(this, false)">A) FlashAttention uses sparse matrix multiplication.</div>
+            <div class="quiz-opt" onclick="checkAnswer(this, true)">B) FlashAttention computes softmax tile-by-tile in SRAM using online softmax and only writes the $N \times d$ output back to HBM.</div>
+            <div class="quiz-opt" onclick="checkAnswer(this, false)">C) FlashAttention truncates tokens outside local windows.</div>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <details>
+          <summary>🎯 Q2 (Hard): Why does activation recomputation in FlashAttention backward pass actually save time despite doing extra FLOPs?</summary>
+          <div class="details-content">
+            <strong>Answer:</strong> On modern GPUs, recomputing $S_{ij} = Q_i K_j^T$ inside fast SRAM (~19 TB/s) takes fewer clock cycles than reading an $N \times N$ matrix $S$ from slow HBM (~2 TB/s). Being compute-bound with extra FLOPs is faster than being memory-bound!
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 17: Whiteboard Presentation Script -->
+    <section id="sec-17" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">17</span>
+          <h2 class="section-title">Whiteboard Presentation Script</h2>
+        </div>
+        <span class="badge-diff badge-advanced">Advanced</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✍️ How to Explain FlashAttention on a Whiteboard in 3 Minutes</div>
+        <ol style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li><strong>Draw the Memory Pyramid:</strong> Draw HBM (slow, big VRAM) vs SRAM (fast, small L1). Point out that standard attention writes an $N \times N$ matrix to HBM.</li>
+          <li><strong>Write the Memory Identity:</strong> Show $O(N^2)$ vs $O(N \cdot d)$ memory access scaling.</li>
+          <li><strong>Write the Online Softmax Equation:</strong> Show how local max $m^{\text{new}} = \max(m^{(1)}, m^{(2)})$ and scale factor $e^{m^{(1)} - m^{\text{new}}}$ allow updating output buffers incrementally.</li>
+          <li><strong>Draw the Tiling Grid:</strong> Draw $Q$ split into row blocks $Q_1, \dots, Q_{T_r}$ and $K, V$ split into column blocks $K_1, \dots, K_{T_c}$. Show streaming tiles through SRAM.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Section 18: System Connections -->
+    <section id="sec-18" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">18</span>
+          <h2 class="section-title">Connections to Other Concepts</h2>
+        </div>
+        <span class="badge-diff badge-intermediate">Intermediate</span>
+      </div>
+
+      <div class="card">
+        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li><strong>Tiled GEMM Matrix Multiplication:</strong> Uses the exact same memory-blocking techniques as classic BLAS gemm kernels.</li>
+          <li><strong>Welford's Algorithm:</strong> Online running mean/variance calculation shares the exact mathematical structure as online softmax.</li>
+          <li><strong>Gradient Checkpointing:</strong> Trading extra compute for memory savings in deep network backpropagation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 19: Further Reading & Papers -->
+    <section id="sec-19" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">19</span>
+          <h2 class="section-title">Further Papers & Resources</h2>
+        </div>
+        <span class="badge-diff badge-beginner">Beginner</span>
+      </div>
+
+      <div class="card">
+        <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+          <li>📄 <strong>FlashAttention Paper (Dao et al., 2022):</strong> <em>FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</em> (NeurIPS 2022).</li>
+          <li>📄 <strong>FlashAttention-2 Paper (Dao, 2023):</strong> <em>FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</em>.</li>
+          <li>📄 <strong>FlashAttention-3 Paper (Dao et al., 2024):</strong> <em>FlashAttention-3: Fast Attention with Asynchrony and Low-Precision Computation</em>.</li>
+          <li>🌐 <strong>Horace He's Blog:</strong> <em>Making Deep Learning Go Brrr From First Principles</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 20: Final Mastery Checklist & Closing Synthesis -->
+    <section id="sec-20" class="module-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">20</span>
+          <h2 class="section-title">Final Mastery Checklist & Synthesis</h2>
+        </div>
+        <span class="badge-diff badge-prod">Production</span>
+      </div>
+
+      <div class="card" style="border-color: var(--border-accent); background: rgba(56, 189, 248, 0.03);">
+        <div class="card-title">🎓 Final Synthesis Checklist</div>
+        
+        <div style="margin-top: 1rem;">
+          <strong style="color: var(--accent-cyan);">5 Things You Can Explain:</strong>
+          <ul style="margin-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            <li>1. Why standard attention is memory-bound due to $O(N^2)$ HBM read/writes.</li>
+            <li>2. How GPU memory hierarchy (HBM vs SRAM bandwidth) dictates operational intensity.</li>
+            <li>3. The online softmax mathematical identity that enables incremental scaling.</li>
+            <li>4. How activation recomputation in the backward pass eliminates activation memory.</li>
+            <li>5. The difference between FlashAttention-1, FlashAttention-2, and FlashAttention-3.</li>
+          </ul>
+
+          <strong style="color: var(--accent-emerald);">5 Things You Can Implement:</strong>
+          <ul style="margin-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            <li>1. Minimal Python tiled online softmax attention loop.</li>
+            <li>2. Online max and rowsum statistical update logic.</li>
+            <li>3. Causal masking block skipping condition in tile loops.</li>
+            <li>4. PyTorch SDPA benchmark profiling memory & wall-clock time.</li>
+            <li>5. Basic Triton fused kernel layout for block matrix multiplication.</li>
+          </ul>
+
+          <strong style="color: var(--accent-amber);">5 Interview Questions You Can Answer:</strong>
+          <ul style="margin-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            <li>1. What is the operational intensity of standard attention vs FlashAttention?</li>
+            <li>2. Why is FlashAttention exact while Reformer/Linformer are approximate?</li>
+            <li>3. Why do backward pass recomputation FLOPs actually save execution time?</li>
+            <li>4. How does FlashDecoding parallelize long sequence inference?</li>
+            <li>5. What hardware limitations restrict tile sizes when head dimension $d > 256$?</li>
+          </ul>
+
+          <strong style="color: var(--accent-purple);">3 Experiments You Can Run:</strong>
+          <ul style="margin-left: 1.5rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            <li>1. Benchmark peak VRAM across sequence lengths $N \in [1k, 64k]$ in PyTorch.</li>
+            <li>2. Measure speedup of FlashAttention vs Eager PyTorch Attention across head dimensions.</li>
+            <li>3. Profile forward pass vs backward pass execution time under FP16 vs BF16.</li>
+          </ul>
+
+          <strong style="color: var(--accent-rose);">3 Connections to Other Topics:</strong>
+          <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+            <li>1. Tiled GEMM Matrix Multiplication in BLAS/CUDA.</li>
+            <li>2. Welford's algorithm for running numerical mean/variance.</li>
+            <li>3. Activation Checkpointing in large model distributed training.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- JavaScript Logic -->
+<script>
+  // Calculator Widget Logic
+  const sliderN = document.getElementById('slider-n');
+  const sliderD = document.getElementById('slider-d');
+  const sliderH = document.getElementById('slider-h');
+  
+  const lblN = document.getElementById('lbl-n');
+  const lblD = document.getElementById('lbl-d');
+  const lblH = document.getElementById('lbl-h');
+  
+  const resStdMem = document.getElementById('res-std-mem');
+  const resFlashMem = document.getElementById('res-flash-mem');
+
+  function updateCalc() {
+    const N = parseInt(sliderN.value);
+    const d = parseInt(sliderD.value);
+    const H = parseInt(sliderH.value);
+
+    lblN.textContent = N.toLocaleString();
+    lblD.textContent = d;
+    lblH.textContent = H;
+
+    // Standard Attention Memory: Stores S (N x N) + P (N x N) in FP16 (2 bytes per el) per head
+    // Total Bytes = H * 2 * N * N * 2
+    const stdBytes = H * 2 * (N * N) * 2;
+    const stdGB = stdBytes / (1024 ** 3);
+
+    // FlashAttention Memory: Stores Output O (N x d) + stats m, l (N) per head
+    const flashBytes = H * (N * d * 2 + N * 4 * 2);
+    const flashGB = flashBytes / (1024 ** 3);
+
+    resStdMem.textContent = stdGB > 1 ? `${stdGB.toFixed(2)} GB` : `${(stdGB * 1024).toFixed(1)} MB`;
+    resFlashMem.textContent = flashGB > 1 ? `${flashGB.toFixed(2)} GB` : `${(flashGB * 1024).toFixed(1)} MB`;
+  }
+
+  sliderN.addEventListener('input', updateCalc);
+  sliderD.addEventListener('input', updateCalc);
+  sliderH.addEventListener('input', updateCalc);
+  updateCalc();
+
+  // Interactive Simulator Logic
+  const simStepDesc = document.getElementById('sim-desc');
+  const simHbmIo = document.getElementById('sim-hbm-io');
+  const btnSimStep = document.getElementById('btn-sim-step');
+  const btnSimReset = document.getElementById('btn-sim-reset');
+
+  const steps = [
+    {
+      desc: "Step 1: Load Tile $K_1$ and $V_1$ from HBM into SRAM.",
+      active: ['tile-k', 'tile-v', 'sram-kj'],
+      io: "Reads: 2 tiles | Writes: 0 tiles"
+    },
+    {
+      desc: "Step 2: Load Tile $Q_1$ into SRAM. Compute tile inner dot product $S_{11} = Q_1 K_1^T$.",
+      active: ['tile-q', 'sram-qi', 'sram-sij'],
+      io: "Reads: 3 tiles | Writes: 0 tiles"
+    },
+    {
+      desc: "Step 3: Compute local tile max $m_{11}$ and unnormalized exponent sum $l_{11}$ in SRAM registers.",
+      active: ['sram-stats'],
+      io: "Reads: 3 tiles | Writes: 0 tiles"
+    },
+    {
+      desc: "Step 4: Update running output tile $O_1$ in SRAM using Online Softmax formula.",
+      active: ['sram-qi', 'sram-sij', 'sram-stats'],
+      io: "Reads: 3 tiles | Writes: 0 tiles"
+    },
+    {
+      desc: "Step 5: Load Tile $K_2, V_2$. Compute $S_{12}$, update online statistics $(m_1^{\\text{new}}, l_1^{\\text{new}})$, and scale output $O_1$.",
+      active: ['tile-k', 'tile-v', 'sram-sij', 'sram-stats'],
+      io: "Reads: 5 tiles | Writes: 0 tiles"
+    },
+    {
+      desc: "Step 6: Finish all tile iterations! Write final output tile $O_1$ back to HBM. Intermediate matrices $S$ and $P$ were NEVER written to HBM!",
+      active: ['tile-o'],
+      io: "Reads: 5 tiles | Writes: 1 tile"
+    }
+  ];
+
+  let currentStep = 0;
+
+  function renderStep() {
+    const s = steps[currentStep];
+    simStepDesc.innerHTML = s.desc;
+    simHbmIo.textContent = s.io;
+
+    document.querySelectorAll('.matrix-tile').forEach(t => t.classList.remove('active'));
+    s.active.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    });
+
+    if (window.MathJax) MathJax.typesetPromise([simStepDesc]);
+  }
+
+  btnSimStep.addEventListener('click', () => {
+    currentStep = (currentStep + 1) % steps.length;
+    renderStep();
+  });
+
+  btnSimReset.addEventListener('click', () => {
+    currentStep = 0;
+    renderStep();
+  });
+
+  // Quiz Answer Verification
+  function checkAnswer(element, isCorrect) {
+    const parent = element.parentElement;
+    const feedback = parent.nextElementSibling;
+
+    parent.querySelectorAll('.quiz-opt').forEach(opt => {
+      opt.classList.remove('correct', 'wrong');
+    });
+
+    if (isCorrect) {
+      element.classList.add('correct');
+      feedback.style.display = 'block';
+      feedback.style.background = 'rgba(52, 211, 153, 0.15)';
+      feedback.style.color = 'var(--accent-emerald)';
+      feedback.textContent = '🎉 Correct! FlashAttention computes online softmax in SRAM and streams tile results to HBM.';
+    } else {
+      element.classList.add('wrong');
+      feedback.style.display = 'block';
+      feedback.style.background = 'rgba(244, 63, 94, 0.15)';
+      feedback.style.color = 'var(--accent-rose)';
+      feedback.textContent = '❌ Incorrect. Try again! Focus on SRAM tiling and intermediate matrix HBM writes.';
+    }
+  }
+
+  // Active Link Highlight on Scroll
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('.module-section');
+    const navLinks = document.querySelectorAll('.nav-item a');
+
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (pageYOffset >= sectionTop - 150) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
