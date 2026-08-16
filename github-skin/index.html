@@ -12,25 +12,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    /* Default Theme 1: Linear Dark */
     :root {
-      /* Premium Obsidian Palette (Linear/Vercel Aesthetic) */
       --bg-dark: #030508;
       --bg-surface: #0b0f17;
-      --bg-surface-elevated: #111723;
       --bg-card: rgba(11, 15, 23, 0.75);
       --bg-card-hover: rgba(17, 23, 35, 0.95);
       
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-glow: rgba(56, 189, 248, 0.4);
-      --border-purple: rgba(168, 85, 247, 0.4);
 
-      /* High-Contrast Premium Text Tokens */
       --text-primary: #ffffff;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
 
-      /* Vibrant Tailored Accent Colors */
       --cyan: #38bdf8;
       --indigo: #6366f1;
       --purple: #a855f7;
@@ -38,9 +33,126 @@
       --amber: #fbbf24;
       --rose: #f43f5e;
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
       --font-heading: 'Outfit', sans-serif;
       --font-mono: 'Fira Code', monospace;
+    }
+
+    /* THEME 2: Cyberpunk Neon */
+    body.theme-2 {
+      --bg-dark: #080014;
+      --bg-surface: #12002b;
+      --bg-card: rgba(18, 0, 43, 0.75);
+      --bg-card-hover: rgba(30, 0, 70, 0.95);
+      --border-glow: rgba(255, 0, 127, 0.5);
+      --cyan: #ff007f;
+      --purple: #00f0ff;
+      --emerald: #00ffcc;
+      --text-secondary: #e2b6ff;
+    }
+
+    /* THEME 3: Tokyo Night */
+    body.theme-3 {
+      --bg-dark: #1a1b26;
+      --bg-surface: #24283b;
+      --bg-card: rgba(36, 40, 59, 0.8);
+      --bg-card-hover: rgba(47, 52, 77, 0.95);
+      --border-glow: rgba(122, 162, 247, 0.5);
+      --cyan: #7aa2f7;
+      --purple: #bb9af7;
+      --emerald: #73daca;
+      --text-secondary: #c0caf5;
+    }
+
+    /* THEME 4: Vercel Clean Monochrome */
+    body.theme-4 {
+      --bg-dark: #000000;
+      --bg-surface: #111111;
+      --bg-card: rgba(17, 17, 17, 0.85);
+      --bg-card-hover: rgba(26, 26, 26, 0.95);
+      --border-glow: rgba(255, 255, 255, 0.5);
+      --cyan: #ffffff;
+      --purple: #3b82f6;
+      --emerald: #10b981;
+      --text-secondary: #d1d5db;
+    }
+
+    /* THEME 5: Matrix Cyber */
+    body.theme-5 {
+      --bg-dark: #020d08;
+      --bg-surface: #081a10;
+      --bg-card: rgba(8, 26, 16, 0.8);
+      --bg-card-hover: rgba(14, 40, 25, 0.95);
+      --border-glow: rgba(0, 255, 102, 0.5);
+      --cyan: #00ff66;
+      --purple: #10b981;
+      --emerald: #34d399;
+      --text-secondary: #a7f3d0;
+    }
+
+    /* THEME 6: Solar Sunset */
+    body.theme-6 {
+      --bg-dark: #0c0a09;
+      --bg-surface: #1c1917;
+      --bg-card: rgba(28, 25, 23, 0.8);
+      --bg-card-hover: rgba(44, 39, 36, 0.95);
+      --border-glow: rgba(245, 158, 11, 0.5);
+      --cyan: #f59e0b;
+      --purple: #ef4444;
+      --emerald: #10b981;
+      --text-secondary: #fde68a;
+    }
+
+    /* THEME 7: Nord Arctic */
+    body.theme-7 {
+      --bg-dark: #2e3440;
+      --bg-surface: #3b4252;
+      --bg-card: rgba(59, 66, 82, 0.85);
+      --bg-card-hover: rgba(67, 76, 94, 0.95);
+      --border-glow: rgba(136, 192, 208, 0.5);
+      --cyan: #88c0d0;
+      --purple: #b48ead;
+      --emerald: #a3be8c;
+      --text-secondary: #e5e9f0;
+    }
+
+    /* THEME 8: Dracula Cyber */
+    body.theme-8 {
+      --bg-dark: #282a36;
+      --bg-surface: #343746;
+      --bg-card: rgba(52, 55, 70, 0.85);
+      --bg-card-hover: rgba(68, 71, 90, 0.95);
+      --border-glow: rgba(255, 121, 198, 0.5);
+      --cyan: #ff79c6;
+      --purple: #bd93f9;
+      --emerald: #50fa7b;
+      --text-secondary: #f8f8f2;
+    }
+
+    /* THEME 9: Midnight Gold */
+    body.theme-9 {
+      --bg-dark: #09090b;
+      --bg-surface: #141417;
+      --bg-card: rgba(20, 20, 23, 0.85);
+      --bg-card-hover: rgba(30, 30, 35, 0.95);
+      --border-glow: rgba(212, 175, 55, 0.5);
+      --cyan: #d4af37;
+      --purple: #f59e0b;
+      --emerald: #10b981;
+      --text-secondary: #fef08a;
+    }
+
+    /* THEME 10: Deep Space Violet */
+    body.theme-10 {
+      --bg-dark: #0a0518;
+      --bg-surface: #150b2e;
+      --bg-card: rgba(21, 11, 46, 0.85);
+      --bg-card-hover: rgba(32, 16, 68, 0.95);
+      --border-glow: rgba(192, 132, 252, 0.5);
+      --cyan: #c084fc;
+      --purple: #e879f9;
+      --emerald: #38bdf8;
+      --text-secondary: #f0abfc;
     }
 
     * {
@@ -57,53 +169,67 @@
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
-    /* Radial Ambient Background Glow */
-    #ambient-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: 
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    #ambient-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.4;
-    }
-
-    a {
-      color: var(--cyan);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    a:hover {
-      color: #7dd3fc;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-    }
-
-    /* Premium Header */
-    .app-header {
+    /* Theme Switcher Bar */
+    .theme-bar {
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
       position: sticky;
       top: 0;
+      z-index: 110;
+      backdrop-filter: blur(16px);
+    }
+
+    .theme-title {
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .theme-btn:hover, .theme-btn.active {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* App Header */
+    .app-header {
+      position: sticky;
+      top: 38px;
       z-index: 100;
       background: rgba(3, 5, 8, 0.85);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 40px;
+      padding: 12px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -117,7 +243,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      letter-spacing: -0.02em;
     }
     .brand-logo i { color: var(--cyan); }
 
@@ -125,18 +250,13 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 7px 16px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 13px;
       color: var(--text-secondary);
-      width: 320px;
-      transition: border-color 0.2s ease;
-    }
-    .search-pill:focus-within {
-      border-color: var(--cyan);
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      width: 300px;
     }
 
     .search-pill input {
@@ -149,10 +269,10 @@
     }
 
     .btn-premium {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 600;
@@ -160,32 +280,30 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s ease;
     }
     .btn-premium:hover {
       border-color: var(--cyan);
       color: var(--cyan);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
     }
 
-    /* Main Container Layout */
+    /* Layout */
     .app-layout {
       position: relative;
       z-index: 10;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 36px 40px;
+      padding: 32px 36px;
       display: grid;
       grid-template-columns: 280px 1fr 340px;
-      gap: 36px;
+      gap: 32px;
     }
 
-    /* Sidebar Profile Card */
+    /* Profile Sidebar */
     .profile-card {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .avatar-frame {
@@ -197,74 +315,70 @@
       width: 100%;
       border-radius: 20px;
       border: 1px solid var(--border-glow);
-      box-shadow: 0 16px 40px -10px rgba(0,0,0,0.8), 0 0 30px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.7);
     }
 
     .status-pill {
       position: absolute;
-      bottom: -12px;
+      bottom: -10px;
       left: 50%;
       transform: translateX(-50%);
       background: #06090e;
       border: 1px solid var(--border-glow);
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 20px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--emerald);
       white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.8);
     }
 
     .profile-name {
       font-family: var(--font-heading);
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text-primary);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
     }
 
     .profile-tag {
       font-size: 14px;
       color: var(--cyan);
       font-family: var(--font-mono);
-      font-weight: 500;
     }
 
     .profile-bio {
       font-size: 13.5px;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     .social-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       font-size: 13px;
       color: var(--text-secondary);
       border-top: 1px solid var(--border-subtle);
-      padding-top: 20px;
+      padding-top: 16px;
     }
     .social-links li { display: flex; align-items: center; gap: 10px; }
-    .social-links i { width: 18px; color: var(--cyan); text-align: center; }
+    .social-links i { width: 16px; color: var(--cyan); text-align: center; }
 
-    /* Center Navigation Tabs & Grid */
+    /* Tabs & Cards */
     .tab-bar {
       display: flex;
       gap: 12px;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 14px;
-      margin-bottom: 28px;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
     }
 
     .tab-btn {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
@@ -275,144 +389,125 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .tab-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.04);
     }
 
     .tab-btn.active {
       color: var(--text-primary);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(255, 255, 255, 0.08);
       border-color: var(--border-glow);
-      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);
-    }
-
-    .section-header-title {
-      font-family: var(--font-heading);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .grid-cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 36px;
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
     .card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(20px);
+      transition: all 0.25s ease;
     }
 
     .card-item:hover {
       border-color: var(--cyan);
       background: var(--bg-card-hover);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 35px -5px rgba(56, 189, 248, 0.2);
+      transform: translateY(-3px);
     }
 
     .card-title {
       font-family: var(--font-heading);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--cyan);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
     .card-desc {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      line-height: 1.55;
-      margin-bottom: 18px;
+      line-height: 1.5;
+      margin-bottom: 16px;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       font-size: 12px;
       color: var(--text-muted);
-      font-weight: 500;
     }
 
-    .badge-lang {
+    /* AI Co-Pilot Panel */
+    .ai-copilot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 130px;
+    }
+
+    .copilot-header {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .dot { width: 8px; height: 8px; border-radius: 50%; }
-    .dot-python { background: #38bdf8; }
-    .dot-cpp { background: #f43f5e; }
-    .dot-ts { background: #a855f7; }
+    .copilot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #000;
+    }
 
-    /* Interactive Code Terminal */
-    .terminal-container {
+    .copilot-chat {
       background: #020408;
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 36px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
-    }
-
-    .terminal-bar {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .terminal-output {
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      height: 190px;
-      overflow-y: auto;
-      line-height: 1.65;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--text-secondary);
+      min-height: 120px;
+      font-family: var(--font-mono);
     }
 
-    .terminal-input-bar {
+    .prompt-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      background: #000;
-      padding: 12px 18px;
-      border-top: 1px solid var(--border-subtle);
+      justify-content: space-between;
     }
 
-    .terminal-input {
-      background: transparent;
-      border: none;
-      outline: none;
+    .prompt-chip:hover {
+      border-color: var(--cyan);
       color: var(--cyan);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      width: 100%;
     }
 
     /* Heatmap Grid */
@@ -420,17 +515,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 36px;
-      backdrop-filter: blur(20px);
+      padding: 20px;
+      margin-bottom: 32px;
     }
 
     .heatmap-grid {
       display: grid;
       grid-template-columns: repeat(52, 1fr);
       gap: 3px;
-      margin-top: 14px;
-      overflow-x: auto;
+      margin-top: 12px;
     }
 
     .heatmap-col {
@@ -443,189 +536,39 @@
       width: 11px;
       height: 11px;
       border-radius: 2px;
-      background: #0d121c;
-      transition: transform 0.1s ease;
+      background: rgba(255,255,255,0.05);
     }
-    .heatmap-cell:hover { transform: scale(1.4); }
-    .heatmap-cell[data-v="1"] { background: #064e3b; }
-    .heatmap-cell[data-v="2"] { background: #047857; }
-    .heatmap-cell[data-v="3"] { background: #10b981; }
-    .heatmap-cell[data-v="4"] { background: #34d399; }
-
-    /* Right Column: Premium AI Co-Pilot Card */
-    .ai-copilot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      position: sticky;
-      top: 95px;
-      backdrop-filter: blur(24px);
-      box-shadow: 0 16px 45px -10px rgba(0,0,0,0.8), 0 0 30px rgba(56, 189, 248, 0.15);
-    }
-
-    .copilot-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .copilot-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: #000;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-    }
-
-    .copilot-title {
-      font-family: var(--font-heading);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .copilot-status {
-      font-size: 11.5px;
-      color: var(--emerald);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .copilot-chat {
-      background: #020408;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      min-height: 130px;
-      max-height: 220px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-    }
-
-    .prompt-chip {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .prompt-chip:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      transform: translateX(2px);
-    }
-
-    /* Game Section */
-    .game-wrapper {
-      background: #020408;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 26px;
-      margin-bottom: 36px;
-    }
-
-    .game-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .game-title-text {
-      font-family: var(--font-heading);
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .game-score-pill {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    .game-arena {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 28px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .tile-btn-row {
-      display: flex;
-      gap: 14px;
-    }
-
-    .tile-btn {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--cyan);
-      color: var(--text-primary);
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .tile-btn:hover {
-      background: rgba(56, 189, 248, 0.3);
-      transform: scale(1.08);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-    }
+    .heatmap-cell[data-v="1"] { background: rgba(56, 189, 248, 0.3); }
+    .heatmap-cell[data-v="2"] { background: rgba(56, 189, 248, 0.5); }
+    .heatmap-cell[data-v="3"] { background: rgba(56, 189, 248, 0.75); }
+    .heatmap-cell[data-v="4"] { background: var(--cyan); }
 
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .app-layout { grid-template-columns: 1fr; padding: 20px; }
-      .ai-copilot-card { position: static; }
-      .grid-cards { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Glowing Backdrop -->
-  <div id="ambient-glow"></div>
-  <canvas id="ambient-canvas"></canvas>
+  <!-- Top 10-Theme Switcher Bar -->
+  <div class="theme-bar">
+    <div class="theme-title">
+      <i class="fa-solid fa-palette"></i> <span>10 Premium Color Themes:</span>
+    </div>
+    <div class="theme-pills">
+      <button class="theme-btn active" onclick="setTheme(1)">1. Linear Dark</button>
+      <button class="theme-btn" onclick="setTheme(2)">2. Cyberpunk Neon</button>
+      <button class="theme-btn" onclick="setTheme(3)">3. Tokyo Night</button>
+      <button class="theme-btn" onclick="setTheme(4)">4. Vercel Clean</button>
+      <button class="theme-btn" onclick="setTheme(5)">5. Matrix Cyber</button>
+      <button class="theme-btn" onclick="setTheme(6)">6. Solar Sunset</button>
+      <button class="theme-btn" onclick="setTheme(7)">7. Nord Arctic</button>
+      <button class="theme-btn" onclick="setTheme(8)">8. Dracula Cyber</button>
+      <button class="theme-btn" onclick="setTheme(9)">9. Midnight Gold</button>
+      <button class="theme-btn" onclick="setTheme(10)">10. Deep Space</button>
+    </div>
+  </div>
 
-  <!-- App Header -->
+  <!-- Header -->
   <header class="app-header">
     <div class="brand-logo">
       <i class="fa-solid fa-atom"></i>
@@ -647,10 +590,10 @@
     </div>
   </header>
 
-  <!-- App Layout -->
+  <!-- Layout Container -->
   <div class="app-layout">
 
-    <!-- Sidebar Profile -->
+    <!-- Profile Sidebar -->
     <aside class="profile-card">
       <div class="avatar-frame">
         <img src="../dipayan_cyber.png" alt="Dipayan Dey Avatar" class="avatar-img">
@@ -676,7 +619,7 @@
       </ul>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Center Main Content -->
     <main>
       
       <!-- Tab Navigation -->
@@ -685,7 +628,7 @@
           <i class="fa-solid fa-layer-group"></i> Overview
         </button>
         <button class="tab-btn" data-target="games" onclick="switchTab('games')">
-          <i class="fa-solid fa-gamepad" style="color: var(--purple);"></i> AI Speedrun Game
+          <i class="fa-solid fa-gamepad"></i> AI Speedrun Game
         </button>
         <button class="tab-btn" data-target="repos" onclick="switchTab('repos')">
           <i class="fa-solid fa-code"></i> Repositories
@@ -695,25 +638,9 @@
       <!-- View: Overview -->
       <div id="view-overview" class="tab-view active">
 
-        <!-- Code Terminal -->
-        <div class="terminal-container">
-          <div class="terminal-bar">
-            <span>dipayan-ai-cli v2.4</span>
-            <i class="fa-solid fa-terminal"></i>
-          </div>
-          <div class="terminal-output" id="term-output">
-            <div><span style="color: var(--purple);">Dipayan AI Shell</span> — System operational.</div>
-            <div>Type <span style="color: var(--amber);">help</span> or try: <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('flash-attention')">flash-attention</span> | <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('outbox')">outbox</span> | <span style="color: var(--cyan); cursor: pointer;" onclick="runCmd('game')">game</span></div>
-          </div>
-          <div class="terminal-input-bar">
-            <span style="color: var(--emerald); margin-right: 8px; font-family: var(--font-mono);">dipayan@node:~$</span>
-            <input type="text" class="terminal-input" id="term-in" placeholder="Type command..." autofocus>
-          </div>
-        </div>
-
         <!-- Featured Projects Grid -->
-        <div class="section-header-title">
-          <span>Featured AI & Systems Modules</span>
+        <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">
+          Featured AI & Systems Modules
         </div>
 
         <div class="grid-cards">
@@ -728,7 +655,7 @@
               </p>
             </div>
             <div class="card-footer">
-              <span class="badge-lang"><span class="dot dot-python"></span> Python/Triton</span>
+              <span>Python/Triton</span>
               <span><i class="fa-regular fa-star"></i> 1,420</span>
               <span><i class="fa-solid fa-code-branch"></i> 284</span>
             </div>
@@ -744,7 +671,7 @@
               </p>
             </div>
             <div class="card-footer">
-              <span class="badge-lang"><span class="dot dot-cpp"></span> C++/Go</span>
+              <span>C++/Go</span>
               <span><i class="fa-regular fa-star"></i> 980</span>
               <span><i class="fa-solid fa-code-branch"></i> 142</span>
             </div>
@@ -760,7 +687,7 @@
               </p>
             </div>
             <div class="card-footer">
-              <span class="badge-lang"><span class="dot dot-ts"></span> TypeScript</span>
+              <span>TypeScript</span>
               <span><i class="fa-regular fa-star"></i> 850</span>
             </div>
           </div>
@@ -775,48 +702,34 @@
               </p>
             </div>
             <div class="card-footer">
-              <span class="badge-lang"><span class="dot dot-ts"></span> TypeScript</span>
+              <span>TypeScript</span>
               <span><i class="fa-regular fa-star"></i> 510</span>
             </div>
           </div>
 
         </div>
 
-        <!-- Heatmap Card -->
+        <!-- Heatmap -->
         <div class="heatmap-card">
-          <div class="section-header-title" style="margin-bottom: 8px;">
-            <span>1,842 Contributions in 2026</span>
+          <div style="font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-primary);">
+            1,842 Contributions in 2026
           </div>
           <div class="heatmap-grid" id="hm-grid"></div>
         </div>
 
       </div>
 
-      <!-- View: AI Mini-Games -->
+      <!-- View: AI Games -->
       <div id="view-games" class="tab-view">
-        <div class="game-wrapper">
-          <div class="game-top-bar">
-            <div class="game-title-text">⚡ SRAM Tile Speedrun (Kernel Optimizer)</div>
-            <div class="game-score-pill">
-              Score: <span id="game-sc">0</span> | Streak: <span id="game-st">0x</span>
-            </div>
+        <div class="card-item" style="padding: 24px; text-align: center;">
+          <div class="card-title" style="justify-content: center; font-size: 18px;">⚡ SRAM Tile Speedrun</div>
+          <p class="card-desc">Stream $Q_i \to K_j \to V_j$ tiles into fast SRAM!</p>
+          <div style="display: flex; justify-content: center; gap: 12px; margin-top: 12px;">
+            <button class="btn-premium" onclick="triggerTile('Q_i')">Tile Q_i</button>
+            <button class="btn-premium" onclick="triggerTile('K_j')">Tile K_j</button>
+            <button class="btn-premium" onclick="triggerTile('V_j')">Tile V_j</button>
           </div>
-
-          <div class="game-arena">
-            <p style="color: var(--text-secondary); font-size: 13.5px; max-width: 500px;">
-              Stream tiles into fast SRAM before HBM bandwidth overflows! Sequence order: <strong>$Q_i \to K_j \to V_j$</strong> to trigger online softmax update!
-            </p>
-
-            <div class="tile-btn-row">
-              <button class="tile-btn" onclick="triggerTile('Q_i')">Tile Q_i</button>
-              <button class="tile-btn" onclick="triggerTile('K_j')">Tile K_j</button>
-              <button class="tile-btn" onclick="triggerTile('V_j')">Tile V_j</button>
-            </div>
-
-            <div id="game-msg" style="font-family: var(--font-mono); font-size: 13px; color: var(--emerald); min-height: 20px;">
-              Ready! Click <strong>Tile Q_i</strong> to start tile stream!
-            </div>
-          </div>
+          <div id="game-msg" style="margin-top: 14px; font-family: var(--font-mono); color: var(--emerald);">Click Tile Q_i to start stream!</div>
         </div>
       </div>
 
@@ -836,23 +749,20 @@
         <div class="copilot-avatar"><i class="fa-solid fa-robot"></i></div>
         <div>
           <div class="copilot-title">Antigravity AI</div>
-          <div class="copilot-status"><span>●</span> Co-Pilot Active</div>
+          <div class="copilot-status" style="color: var(--emerald);"><span>●</span> Co-Pilot Active</div>
         </div>
       </div>
 
       <div class="copilot-chat" id="copilot-box">
-        👋 Hi! I am Dipayan's AI Co-Pilot. I track kernel benchmark metrics and system architecture. Ask me a question or try the <strong>SRAM Speedrun</strong> game!
+        👋 Hi! I am Dipayan's AI Co-Pilot. Select any of the <strong>10 Premium Color Themes</strong> above to inspect color combinations!
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
         <div class="prompt-chip" onclick="promptAi('Explain FlashAttention!')">
           <span>⚡ What is FlashAttention?</span> <i class="fa-solid fa-chevron-right"></i>
         </div>
         <div class="prompt-chip" onclick="promptAi('Explain Outbox Pattern!')">
           <span>🌐 How does Outbox work?</span> <i class="fa-solid fa-chevron-right"></i>
-        </div>
-        <div class="prompt-chip" onclick="switchTab('games')">
-          <span>🎮 Play SRAM Speedrun</span> <i class="fa-solid fa-gamepad"></i>
         </div>
       </div>
     </aside>
@@ -861,61 +771,45 @@
 
   <!-- JavaScript -->
   <script>
-    // 1. Subtle Canvas
-    const canvas = document.getElementById('ambient-canvas');
-    const ctx = canvas.getContext('2d');
-    
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const particles = [];
-    for (let i = 0; i < 30; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        r: Math.random() * 1.5 + 1
-      });
-    }
-
-    function renderParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.08 * (1 - dist / 110)})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
+    // 1. Theme Switcher Logic
+    function setTheme(num) {
+      document.body.className = '';
+      if (num > 1) {
+        document.body.classList.add(`theme-${num}`);
       }
-      requestAnimationFrame(renderParticles);
-    }
-    renderParticles();
 
-    // 2. Heatmap
+      document.querySelectorAll('.theme-btn').forEach((btn, idx) => {
+        if (idx + 1 === num) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      const themes = [
+        "1. Linear Dark (Obsidian & Electric Cyan)",
+        "2. Cyberpunk Neon (Midnight Pink & Cyan)",
+        "3. Tokyo Night (Deep Indigo & Soft Blue)",
+        "4. Vercel Clean (Pure Black & Emerald)",
+        "5. Matrix Cyber (Terminal Black & Phosphor Green)",
+        "6. Solar Sunset (Obsidian & Warm Amber Gold)",
+        "7. Nord Arctic (Deep Slate & Ice Blue)",
+        "8. Dracula Cyber (Vampire Night & Vivid Pink)",
+        "9. Midnight Gold (Royalty Dark & Gold)",
+        "10. Deep Space (Quantum Violet & Fuchsia)"
+      ];
+
+      document.getElementById('copilot-box').innerHTML = `🎨 Switched to <strong>Theme ${num}: ${themes[num-1]}</strong>!`;
+    }
+
+    // Auto-select theme from URL query param e.g. ?theme=3
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialTheme = parseInt(urlParams.get('theme')) || 1;
+    if (initialTheme >= 1 && initialTheme <= 10) {
+      setTheme(initialTheme);
+    }
+
+    // 2. Heatmap Generation
     const hmGrid = document.getElementById('hm-grid');
     for (let w = 0; w < 52; w++) {
       const col = document.createElement('div');
@@ -936,89 +830,38 @@
     }
 
     // 3. AI Co-Pilot Logic
-    const copilotBox = document.getElementById('copilot-box');
-
     function promptAi(msg) {
-      copilotBox.innerHTML = `<span style="color: var(--cyan);">Thinking...</span>`;
+      const box = document.getElementById('copilot-box');
+      box.innerHTML = `<span style="color: var(--cyan);">Thinking...</span>`;
       setTimeout(() => {
         if (msg.includes('FlashAttention')) {
-          copilotBox.innerHTML = `⚡ <strong>FlashAttention</strong> fuses softmax & matrix mult in SRAM, cutting HBM traffic by <strong>20x</strong>!`;
+          box.innerHTML = `⚡ <strong>FlashAttention</strong> fuses softmax & matrix mult in SRAM, cutting HBM traffic by <strong>20x</strong>!`;
         } else if (msg.includes('Outbox')) {
-          copilotBox.innerHTML = `🌐 <strong>Transactional Outbox</strong> ensures atomic database updates and CDC log events without dual-write bugs.`;
+          box.innerHTML = `🌐 <strong>Transactional Outbox</strong> ensures atomic database updates and CDC log events without dual-write bugs.`;
         } else {
-          copilotBox.innerHTML = `🤖 Co-Pilot response: "${msg}". All GPU kernel streams optimal!`;
+          box.innerHTML = `🤖 Co-Pilot response: "${msg}". All systems operational!`;
         }
-      }, 350);
+      }, 300);
     }
 
     // 4. Game Logic
     let gameStep = 0;
-    let sc = 0;
-    let st = 0;
     const req = ['Q_i', 'K_j', 'V_j'];
-
     function triggerTile(name) {
       const msg = document.getElementById('game-msg');
-      const scEl = document.getElementById('game-sc');
-      const stEl = document.getElementById('game-st');
-
       if (name === req[gameStep]) {
         gameStep++;
         if (gameStep === 3) {
-          sc += 100 * (st + 1);
-          st++;
           gameStep = 0;
-          msg.style.color = 'var(--emerald)';
-          msg.innerHTML = `✨ <strong>SRAM Tile Full!</strong> Online softmax updated in SRAM! Score +${100 * st}`;
-          scEl.textContent = sc;
-          stEl.textContent = `${st}x`;
-          copilotBox.innerHTML = `🔥 <strong>Great tiling!</strong> Computed block in SRAM! Multiplier: <strong>${st}x</strong>!`;
+          msg.innerHTML = `✨ <strong>SRAM Tile Full!</strong> Computed block in SRAM!`;
         } else {
-          msg.style.color = 'var(--cyan)';
           msg.innerHTML = `Loaded <strong>Tile ${name}</strong>. Next: <strong>Tile ${req[gameStep]}</strong>`;
         }
       } else {
-        st = 0;
         gameStep = 0;
-        msg.style.color = 'var(--rose)';
-        msg.innerHTML = `❌ <strong>Sequence Reset!</strong> Always stream Q_i -> K_j -> V_j!`;
-        stEl.textContent = `0x`;
+        msg.innerHTML = `❌ Reset! Always stream Q_i -> K_j -> V_j!`;
       }
     }
-
-    // 5. Terminal & Tabs
-    const termIn = document.getElementById('term-in');
-    const termOut = document.getElementById('term-output');
-
-    function runCmd(text) {
-      const clean = text.trim().toLowerCase();
-      const div = document.createElement('div');
-      div.innerHTML = `<span style="color: var(--emerald);">dipayan@node:~$</span> ${text}`;
-      termOut.appendChild(div);
-
-      if (clean === 'clear') {
-        termOut.innerHTML = '';
-      } else if (clean === 'game') {
-        switchTab('games');
-      } else if (clean === 'flash-attention') {
-        window.location.href = '../flash-attention/';
-      } else if (clean === 'outbox') {
-        window.location.href = '../transactional-outbox-system/';
-      } else {
-        const res = document.createElement('div');
-        res.style.color = 'var(--text-muted)';
-        res.innerHTML = `Executed ${clean}. System healthy.`;
-        termOut.appendChild(res);
-      }
-      termOut.scrollTop = termOut.scrollHeight;
-    }
-
-    termIn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        runCmd(termIn.value);
-        termIn.value = '';
-      }
-    });
 
     function switchTab(id) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1028,10 +871,6 @@
       if (btn) btn.classList.add('active');
       const view = document.getElementById(`view-${id}`);
       if (view) view.classList.add('active');
-
-      if (id === 'games') {
-        copilotBox.innerHTML = `🎮 <strong>Kernel Speedrun Active!</strong> Stream Q_i -> K_j -> V_j tiles into SRAM!`;
-      }
     }
   </script>
 
